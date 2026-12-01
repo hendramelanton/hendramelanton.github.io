@@ -613,6 +613,30 @@ body:has(.research-home) .quarto-color-scheme-toggle {
     padding: 16px;
   }
 }
+
+/* Match the original compact update card. */
+:is(#latest-updates, #listing-latest-updates) { margin: 0 !important; padding: 0 !important; }
+:is(#latest-updates, #listing-latest-updates) .list { margin: 0 !important; padding: 0 !important; }
+:is(#latest-updates, #listing-latest-updates) .quarto-post {
+  display: flex !important; flex-direction: column !important;
+  align-items: stretch !important; gap: 0 !important;
+  border: 0 !important; border-left: 3px solid #88B8B4 !important;
+  padding: 8px 16px !important; margin: 8px 0 !important;
+}
+:is(#latest-updates, #listing-latest-updates) .quarto-post:hover { background: #17252E; }
+:is(#latest-updates, #listing-latest-updates) .metadata {
+  order: -1 !important; flex: none !important; width: 100% !important;
+  padding: 0 !important; margin: 0 0 7px !important; text-align: left !important;
+  color: #D4B483 !important; font-size: 13px !important;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+:is(#latest-updates, #listing-latest-updates) .metadata * { color: #D4B483 !important; font-size: 13px !important; text-transform: uppercase; margin: 0 !important; }
+:is(#latest-updates, #listing-latest-updates) .body { flex: none !important; width: 100% !important; padding: 0 !important; margin: 0 !important; }
+:is(#latest-updates, #listing-latest-updates) .listing-title,
+:is(#latest-updates, #listing-latest-updates) .listing-title a { color: #E6EDEE !important; font-size: 18px !important; font-weight: 400 !important; line-height: 1.5 !important; padding: 0 !important; margin: 0 !important; text-decoration: none !important; }
+:is(#latest-updates, #listing-latest-updates) .thumbnail { display: none !important; }
+:is(#latest-updates, #listing-latest-updates) .listing-pagination { display: none !important; }
+
 </style>
 
 <div class="research-home">
@@ -720,10 +744,25 @@ body:has(.research-home) .quarto-color-scheme-toggle {
 
   <div class="home-heading">LATEST UPDATES</div>
 
-  <a class="home-update" href="weekly.html">
-    <div class="update-date">25 NOVEMBER 2026</div>
-    Structural Modeling of Historical Transportation Network Decisions
-  </a>
+  <div id="listing-latest-updates" class="quarto-listing quarto-listing-container-default">
+<div class="list quarto-listing-default">
+<div class="quarto-post image-right" data-index="0" data-listing-file-modified-sort="1796135271745" data-listing-reading-time-sort="30" data-listing-word-count-sort="5916">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./handbook/Chapter-13.html" class="no-external-icon">Chapter 13 — Population Games and Deterministic Evolutionary Dynamics</a>
+</h3>
+</div>
+<div class="metadata">
+<a href="./handbook/Chapter-13.html" class="no-external-icon">
+<div class="metadata-value listing-file-modified">
+1 December 2026
+</div>
+</a>
+</div>
+</div>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
 
   <div class="home-heading">ABOUT</div>
 
@@ -764,25 +803,7 @@ body:has(.research-home) .quarto-color-scheme-toggle {
 
 
 
-<div class="quarto-listing quarto-listing-container-default" id="listing-latest-updates">
-<div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-listing-file-modified-sort="1796135271745" data-listing-reading-time-sort="30" data-listing-word-count-sort="5916">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./handbook/Chapter-13.html" class="no-external-icon">Chapter 13 — Population Games and Deterministic Evolutionary Dynamics</a>
-</h3>
-</div>
-<div class="metadata">
-<a href="./handbook/Chapter-13.html" class="no-external-icon">
-<div class="metadata-value listing-file-modified">
-1 December 2026
-</div>
-</a>
-</div>
-</div>
-</div>
-<div class="listing-no-matching d-none">No matching items</div>
-</div></main> <!-- /main -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
