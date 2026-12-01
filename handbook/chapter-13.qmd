@@ -1,0 +1,1607 @@
+
+---
+title: "Chapter 13 — Population Games and Deterministic Evolutionary Dynamics"
+subtitle: "William H. Sandholm | Handbook of Game Theory, Volume 4 (2015)"
+toc: true
+toc-depth: 3
+---
+
+[← Back to Chapter Notes](index.qmd)
+
+## Overview
+
+Traditional game theory examines strategic interactions between rational decision-makers and identifies outcomes in which no player has an incentive to deviate unilaterally.
+
+However, equilibrium analysis does not necessarily explain how players reach an equilibrium.
+
+Evolutionary game theory addresses this issue by examining how strategic behavior changes over time.
+
+Sandholm develops a framework for studying interactions among large populations of relatively small and anonymous agents. Rather than assuming that agents immediately identify equilibrium strategies, the framework assumes that agents occasionally revise their behavior in response to current strategic conditions.
+
+The resulting changes in aggregate behavior can be represented by deterministic evolutionary dynamics.
+
+The chapter focuses on three fundamental questions:
+
+- How can individual strategy revision generate aggregate population dynamics?
+- Under what conditions do evolutionary dynamics converge to Nash equilibrium?
+- Under what conditions can nonconvergence, cycling, or more complex behavior emerge?
+
+## 13.1 Introduction
+
+Population games are particularly useful for analyzing strategic environments involving large numbers of interacting agents.
+
+Examples include commuters choosing routes, firms selecting technologies, individuals participating in markets, and agents adopting social conventions.
+
+In such environments, an individual's payoff may depend more on the distribution of strategies across the population than on the identity of particular opponents.
+
+Traditional equilibrium analysis assumes that agents choose optimal strategies and hold correct beliefs about the behavior of others.
+
+These assumptions can be demanding in environments involving many participants.
+
+Evolutionary game theory provides an alternative approach based on gradual behavioral adjustment.
+
+Agents receive occasional opportunities to reconsider their strategies. Their decisions are governed by relatively simple behavioral rules known as revision protocols.
+
+```{=html}
+<div style="margin:24px auto;max-width:720px;">
+<svg viewBox="0 0 680 340" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="evo-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#7499ac"/>
+</marker>
+</defs>
+<g fill="#365e70" stroke="#7499ac">
+<rect x="150" y="10" width="380" height="55" rx="7"/>
+<rect x="150" y="95" width="380" height="55" rx="7"/>
+<rect x="150" y="180" width="380" height="55" rx="7"/>
+</g>
+<rect x="150" y="265" width="380" height="55" rx="7" fill="#365e70" stroke="#96ded3" stroke-width="2"/>
+<g fill="white" font-size="17" text-anchor="middle">
+<text x="340" y="43">Population Game</text>
+<text x="340" y="128">Individual Revision Protocols</text>
+<text x="340" y="213">Changes in Strategy Distribution</text>
+<text x="340" y="298" fill="#96ded3">Aggregate Evolutionary Dynamics</text>
+</g>
+<g stroke="#7499ac" stroke-width="2" marker-end="url(#evo-arrow)">
+<path d="M340 69 L340 90"/>
+<path d="M340 154 L340 175"/>
+<path d="M340 239 L340 260"/>
+</g>
+</svg>
+<p style="text-align:center;font-size:14px;opacity:0.8;">Figure 1. From individual strategic adjustment to aggregate evolutionary dynamics.</p>
+</div>
+```
+
+The evolutionary framework therefore connects individual decision-making with population-level behavioral change.
+
+## 13.2 Population Games
+
+### 13.2.1 Definitions
+
+Consider a population with total mass normalized to one.
+
+Each agent selects a pure strategy from a finite strategy set:
+
+$$
+S=\{1,2,\ldots,n\}.
+$$
+
+The population state is represented by
+
+$$
+x=(x_1,x_2,\ldots,x_n),
+$$
+
+where $x_i$ denotes the proportion of agents selecting strategy $i$.
+
+The set of feasible population states is the simplex
+
+$$
+X=
+\left\{
+x\in\mathbb{R}_+^n:
+\sum_{i=1}^{n}x_i=1
+\right\}.
+$$
+
+Unlike an individual mixed strategy, a population state describes the distribution of pure strategies across agents.
+
+The population game is represented by a continuous payoff function
+
+$$
+F:X\rightarrow\mathbb{R}^n.
+$$
+
+The payoff associated with strategy $i$ is
+
+$$
+F_i(x).
+$$
+
+This payoff depends on the current distribution of strategies in the population.
+
+The population's average payoff is
+
+$$
+\bar F(x)=\sum_{i=1}^{n}x_iF_i(x).
+$$
+
+### Population Nash Equilibrium
+
+A population state $x^*$ is a Nash equilibrium if every strategy used with positive population share provides the highest available payoff.
+
+Formally,
+
+$$
+x_i^*>0
+\implies
+F_i(x^*)\geq F_j(x^*)
+$$
+
+for every strategy $j$.
+
+An equivalent representation is
+
+$$
+(y-x^*)^\top F(x^*)\leq 0
+\qquad
+\forall y\in X.
+$$
+
+This condition states that no alternative distribution offers an improvement when evaluated against the payoff vector at the equilibrium state.
+
+Under the continuity assumptions of the population game framework, at least one Nash equilibrium exists.
+
+### 13.2.2 Examples
+
+#### Random Matching in Symmetric Games
+
+Suppose agents are randomly matched to play a symmetric two-player game represented by payoff matrix $A$.
+
+The expected payoff of strategy $i$ is
+
+$$
+F_i(x)=\sum_{j=1}^{n}A_{ij}x_j.
+$$
+
+In vector form,
+
+$$
+F(x)=Ax.
+$$
+
+This representation provides a connection between conventional normal-form games and population games.
+
+#### Congestion Games
+
+One of the chapter's main examples is highway congestion.
+
+A large population of commuters travels between an origin and a destination. Each commuter chooses a route through a network.
+
+Let $L$ represent the set of network links, and let $L_i$ represent the links belonging to route $i$.
+
+The utilization of link $\ell$ is
+
+$$
+u_\ell(x)
+=
+\sum_{i:\ell\in L_i}x_i.
+$$
+
+Each link has a cost function
+
+$$
+c_\ell(u_\ell(x)),
+$$
+
+which represents travel delay or another generalized travel cost.
+
+The payoff associated with route $i$ is the negative of its total cost:
+
+$$
+F_i(x)
+=
+-\sum_{\ell\in L_i}
+c_\ell(u_\ell(x)).
+$$
+
+```{=html}
+<div style="margin:24px auto;max-width:650px;">
+<svg viewBox="0 0 600 290" width="100%" xmlns="http://www.w3.org/2000/svg">
+<path d="M80 145 L300 55 L520 145" fill="none" stroke="#9ed9e8" stroke-width="5"/>
+<path d="M80 145 L300 235 L520 145" fill="none" stroke="#96ded3" stroke-width="5"/>
+<g fill="#365e70" stroke="#7499ac" stroke-width="2">
+<circle cx="80" cy="145" r="32"/>
+<circle cx="520" cy="145" r="32"/>
+<circle cx="300" cy="55" r="9"/>
+<circle cx="300" cy="235" r="9"/>
+</g>
+<g fill="white" font-size="14" text-anchor="middle">
+<text x="80" y="150">Home</text>
+<text x="520" y="150">Work</text>
+</g>
+<text x="300" y="30" fill="#9ed9e8" font-size="17" text-anchor="middle">Route 1</text>
+<text x="300" y="265" fill="#96ded3" font-size="17" text-anchor="middle">Route 2</text>
+<text x="300" y="140" fill="currentColor" font-size="16" text-anchor="middle">Travel costs depend on</text>
+<text x="300" y="162" fill="currentColor" font-size="16" text-anchor="middle">the distribution of travelers</text>
+</svg>
+<p style="text-align:center;font-size:14px;opacity:0.8;">Figure 2. A schematic population game involving two commuting routes.</p>
+</div>
+```
+
+When link costs increase with utilization, the game exhibits negative congestion externalities.
+
+As more travelers select a particular route, that route may become less attractive.
+
+The equilibrium condition implies that every used route has a minimum travel cost among the available alternatives.
+
+This is closely related to the concept of Wardrop user equilibrium in transportation planning.
+
+#### Search with Positive Externalities
+
+Population games can also describe environments in which individual payoffs increase with aggregate participation.
+
+The chapter presents a model of search effort in which agents benefit from their own search activities and from the aggregate search effort of the population.
+
+Such environments contrast with congestion games because increases in participation may generate positive rather than negative externalities.
+
+### 13.2.3 The Geometry of Population Games
+
+Population games can be represented geometrically using the strategy simplex.
+
+For three strategies, every feasible population state lies within a triangle.
+
+```{=html}
+<div style="margin:24px auto;max-width:540px;">
+<svg viewBox="0 0 500 340" width="100%" xmlns="http://www.w3.org/2000/svg">
+<polygon points="250,35 45,285 455,285" fill="#365e70" fill-opacity="0.3" stroke="#7499ac" stroke-width="2"/>
+<g stroke="#628391" stroke-width="1" stroke-dasharray="4 4">
+<line x1="250" y1="35" x2="250" y2="285"/>
+<line x1="45" y1="285" x2="352.5" y2="160"/>
+<line x1="455" y1="285" x2="147.5" y2="160"/>
+</g>
+<g fill="#9ed9e8">
+<circle cx="250" cy="35" r="6"/>
+<circle cx="45" cy="285" r="6"/>
+<circle cx="455" cy="285" r="6"/>
+</g>
+<circle cx="250" cy="201.67" r="7" fill="#96ded3"/>
+<g fill="currentColor" font-size="14">
+<text x="250" y="20" text-anchor="middle">Strategy 1</text>
+<text x="45" y="310" text-anchor="middle">Strategy 2</text>
+<text x="455" y="310" text-anchor="middle">Strategy 3</text>
+<text x="265" y="195" fill="#96ded3">Population state</text>
+<text x="265" y="216">(1/3, 1/3, 1/3)</text>
+</g>
+</svg>
+<p style="text-align:center;font-size:14px;opacity:0.8;">Figure 3. The simplex of population states for three strategies.</p>
+</div>
+```
+
+The vertices represent homogeneous populations, while interior points represent heterogeneous populations in which all strategies are used.
+
+The tangent space of the simplex is
+
+$$
+TX=
+\left\{
+z\in\mathbb{R}^n:
+\sum_{i=1}^{n}z_i=0
+\right\}.
+$$
+
+This condition ensures that changes in strategy shares preserve the total population mass.
+
+The chapter introduces the projection matrix
+
+$$
+\Phi=
+I-\frac{1}{n}\mathbf{1}\mathbf{1}^{\top}.
+$$
+
+Applying this matrix to a payoff vector removes its common additive component while preserving payoff differences.
+
+$$
+\Phi F(x)
+=
+F(x)
+-
+\frac{1}{n}
+\left(
+\sum_{i=1}^{n}F_i(x)
+\right)\mathbf{1}.
+$$
+
+The unweighted mean used in this projection should be distinguished from the population-weighted average payoff $\bar F(x)$.
+
+The chapter also introduces tangent and normal cones.
+
+A tangent cone describes feasible directions of movement from a population state. A normal cone describes vectors whose inner product with every feasible direction is nonpositive.
+
+A Nash equilibrium can be characterized geometrically by
+
+$$
+F(x^*)\in NX(x^*).
+$$
+
+At equilibrium, no feasible direction of strategy redistribution provides a positive first-order payoff improvement.
+
+The geometric framework helps visualize coordination, anti-coordination, and cyclic strategic interactions.
+
+## 13.3 Revision Protocols and Mean Dynamics
+
+Evolutionary dynamics begin with assumptions about how individual agents reconsider their strategies.
+
+Two important behavioral assumptions are inertia and myopia.
+
+**Inertia** means that agents receive opportunities to revise their strategies only occasionally.
+
+**Myopia** means that revision decisions depend on current strategic conditions rather than detailed predictions of future population behavior.
+
+### 13.3.1 Revision Protocols
+
+A revision protocol specifies the rate at which an agent currently using strategy $i$ switches to strategy $j$.
+
+The protocol is represented by
+
+$$
+\rho_{ij}^F(x).
+$$
+
+A reactive revision protocol may be written as
+
+$$
+\rho_{ij}^F(x)
+=
+\rho_{ij}(F(x),x).
+$$
+
+This means that revision behavior depends on current payoffs and the current population state.
+
+Different revision protocols describe different behavioral mechanisms.
+
+For example, agents may imitate successful individuals, choose the currently optimal strategy, or compare their current payoff with the payoff offered by an alternative.
+
+### 13.3.2 Information Requirements
+
+Revision protocols differ in the information agents need to make decisions.
+
+| Behavioral mechanism | Information required |
+|---|---|
+| Imitation | Observations of other agents' strategies and performance |
+| Best response | Information sufficient to identify the best available strategy |
+| Excess payoff comparison | Information about strategy payoffs and average population performance |
+| Pairwise comparison | The payoff of the current strategy and a candidate alternative |
+
+: {tbl-colwidths="[36,64]"}
+
+Information requirements are important when choosing a behavioral model for an empirical application.
+
+A mathematically convenient revision rule may not be behaviorally plausible if agents cannot obtain the information it requires.
+
+### 13.3.3 The Stochastic Evolutionary Process and Mean Dynamics
+
+In a finite population, individual switching decisions occur stochastically.
+
+Even when agents follow the same revision protocol, the timing and consequences of individual revision opportunities may differ.
+
+At the aggregate level, the expected change in the proportion of agents using strategy $i$ depends on the difference between inflows and outflows.
+
+The mean dynamic is
+
+$$
+\dot{x}_i
+=
+\sum_{j\in S}
+x_j\rho_{ji}^F(x)
+-
+x_i
+\sum_{j\in S}
+\rho_{ij}^F(x).
+$$
+
+This is one of the central equations of the chapter.
+
+The first term represents agents entering strategy $i$ from other strategies.
+
+The second term represents agents leaving strategy $i$.
+
+```{=html}
+<div style="margin:24px auto;max-width:650px;">
+<svg viewBox="0 0 600 235" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="flow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#9ed9e8"/>
+</marker>
+</defs>
+<rect x="200" y="80" width="200" height="90" rx="9" fill="#365e70" stroke="#96ded3" stroke-width="2"/>
+<text x="300" y="115" fill="white" font-size="20" text-anchor="middle">Strategy i</text>
+<text x="300" y="145" fill="#b8d5df" font-size="17" text-anchor="middle">Population share</text>
+<path d="M20 125 L190 125" stroke="#9ed9e8" stroke-width="4" marker-end="url(#flow-arrow)"/>
+<path d="M410 125 L580 125" stroke="#9ed9e8" stroke-width="4" marker-end="url(#flow-arrow)"/>
+<text x="105" y="100" fill="currentColor" font-size="17" text-anchor="middle">Inflows</text>
+<text x="495" y="100" fill="currentColor" font-size="17" text-anchor="middle">Outflows</text>
+<text x="300" y="210" fill="currentColor" font-size="16" text-anchor="middle">Change = Inflows - Outflows</text>
+</svg>
+<p style="text-align:center;font-size:14px;opacity:0.8;">Figure 4. The inflow-outflow structure of mean dynamics.</p>
+</div>
+```
+
+Because every switch represents a movement between strategies,
+
+$$
+\sum_{i=1}^{n}\dot{x}_i=0.
+$$
+
+The total population mass is therefore preserved.
+
+When the resulting vector field is Lipschitz continuous, the differential equation admits a unique forward solution for every initial population state.
+
+### 13.3.4 Finite Horizon Deterministic Approximation
+
+The finite-population evolutionary process is stochastic.
+
+However, as population size increases, random fluctuations in aggregate strategy shares become relatively smaller.
+
+Under appropriate regularity conditions, the stochastic population process can be approximated by a deterministic trajectory over a fixed finite time horizon.
+
+The deterministic representation is
+
+$$
+\dot{x}=V^F(x).
+$$
+
+Given an initial population state $x(0)$, the differential equation describes the subsequent evolution of aggregate behavior.
+
+An important limitation is that finite-horizon deterministic approximation does not automatically establish equivalence between the infinite-horizon behavior of stochastic and deterministic models.
+
+Long-run stochastic stability is a related but distinct analytical question.
+
+## 13.4 Deterministic Evolutionary Dynamics
+
+### 13.4.1 Definition
+
+A deterministic evolutionary dynamic assigns a population game a differential equation governing the evolution of its population state.
+
+$$
+\dot{x}=V^F(x).
+$$
+
+The vector field $V^F$ determines the direction and speed of population adjustment.
+
+The resulting trajectory depends on:
+
+- The population game's payoff structure.
+- The revision protocol.
+- The initial population state.
+
+### 13.4.2 Incentives and Aggregate Behavior
+
+The chapter evaluates evolutionary dynamics using several properties that connect strategic incentives with aggregate behavior.
+
+#### Positive Correlation
+
+An evolutionary dynamic satisfies positive correlation if
+
+$$
+V^F(x)\neq 0
+\implies
+V^F(x)^\top F(x)>0.
+$$
+
+This condition means that when the population state is changing, the direction of change is positively associated with current strategic payoffs.
+
+It does not require the population's average payoff to increase at every instant, since payoffs themselves may change as the population state changes.
+
+#### Nash Stationarity
+
+Nash stationarity requires that the rest points of the evolutionary dynamic coincide with the Nash equilibria of the population game.
+
+$$
+V^F(x)=0
+\iff
+x\in NE(F).
+$$
+
+A rest point is a population state at which aggregate strategy shares no longer change.
+
+Nash stationarity is important because a rest point is not automatically a Nash equilibrium.
+
+For example, an imitation-based dynamic may become stationary simply because an advantageous alternative strategy is absent from the population.
+
+#### Stability and Convergence
+
+Three related concepts must be distinguished.
+
+| Concept | Meaning |
+|---|---|
+| Rest point | The population state does not change. |
+| Nash equilibrium | No agent can improve by switching strategies. |
+| Asymptotically stable state | Nearby trajectories remain nearby and converge to the state. |
+
+: {tbl-colwidths="[35,65]"}
+
+A Nash equilibrium may exist without being stable under a particular evolutionary dynamic.
+
+Similarly, a stationary population state may fail to satisfy the Nash equilibrium condition.
+
+## 13.5 Families of Evolutionary Dynamics
+
+Different assumptions about strategy revision produce different families of evolutionary dynamics.
+
+The chapter examines imitative dynamics, best-response dynamics, perturbed best-response dynamics, excess payoff dynamics, and pairwise comparison dynamics.
+
+### 13.5.1 Imitative Dynamics
+
+Imitative dynamics assume that agents revise their strategies by observing other agents.
+
+A strategy that performs better may attract more agents.
+
+One important example is pairwise proportional imitation:
+
+$$
+\rho_{ij}(F(x),x)
+=
+x_j[F_j(x)-F_i(x)]_+,
+$$
+
+where
+
+$$
+[z]_+=\max\{z,0\}.
+$$
+
+The factor $x_j$ represents the probability of encountering an agent using strategy $j$.
+
+The positive payoff difference determines the incentive to imitate that strategy.
+
+### Replicator Dynamics
+
+Substituting the pairwise proportional imitation protocol into the general mean dynamic produces the replicator equation:
+
+$$
+\dot{x}_i
+=
+x_i[F_i(x)-\bar F(x)].
+$$
+
+Here,
+
+$$
+\bar F(x)
+=
+\sum_{j=1}^{n}x_jF_j(x)
+$$
+
+represents the average payoff in the population.
+
+The replicator equation has a straightforward interpretation.
+
+| Relative payoff | Population share |
+|---|---|
+| $F_i(x)>\bar F(x)$ | Increases if $x_i>0$ |
+| $F_i(x)=\bar F(x)$ | Remains unchanged instantaneously |
+| $F_i(x)<\bar F(x)$ | Decreases if $x_i>0$ |
+
+: {tbl-colwidths="[55,45]"}
+
+The percentage growth rate of an active strategy is
+
+$$
+\frac{\dot{x}_i}{x_i}
+=
+F_i(x)-\bar F(x).
+$$
+
+The chapter discusses broader imitative dynamics in which strategy growth rates preserve the ordering of strategic payoffs.
+
+A useful general representation is
+
+$$
+\dot{x}_i=x_iG_i(x).
+$$
+
+If strategies with higher payoffs also have higher percentage growth rates, the dynamic respects payoff-based imitation incentives.
+
+### Limitations of Imitation
+
+The replicator equation implies
+
+$$
+x_i=0
+\implies
+\dot{x}_i=0.
+$$
+
+Therefore, strategies that are absent from the population cannot emerge through pure imitation.
+
+This property is known as support invariance.
+
+As a consequence, the replicator dynamic may have rest points that are not Nash equilibria.
+
+The replicator dynamic satisfies positive correlation but does not generally satisfy Nash stationarity.
+
+### Illustrative Two-Strategy Example
+
+Consider two strategies, A and B, with constant payoffs
+
+$$
+F_A=2,
+\qquad
+F_B=1.
+$$
+
+Let $x$ be the population share using strategy A.
+
+The replicator equation becomes
+
+$$
+\dot{x}=x(1-x).
+$$
+
+For an initial share $x_0$ strictly between zero and one, the solution is
+
+$$
+x(t)
+=
+\frac{1}
+{1+\left(\frac{1-x_0}{x_0}\right)e^{-t}}.
+$$
+
+```{=html}
+<div style="margin:24px auto;max-width:660px;">
+<svg viewBox="0 0 600 340" width="100%" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#628391" stroke-width="0.8" stroke-dasharray="4 5">
+<line x1="65" y1="30" x2="540" y2="30"/>
+<line x1="65" y1="150" x2="540" y2="150"/>
+</g>
+<line x1="65" y1="270" x2="540" y2="270" stroke="currentColor"/>
+<line x1="65" y1="270" x2="65" y2="30" stroke="currentColor"/>
+<polyline points="65,222 112.5,193.8 160,157.7 207.5,118.7 255,85.3 302.5,61.4 350,46.8 397.5,38.9 445,34.7 492.5,32.4 540,31.2" stroke="#9ed9e8" stroke-width="3" fill="none"/>
+<circle cx="65" cy="222" r="5" fill="#96ded3"/>
+<text x="80" y="212" fill="currentColor" font-size="14">Initial share = 0.2</text>
+<text x="350" y="20" fill="#96ded3" font-size="14">Convergence toward Strategy A</text>
+<g fill="currentColor" font-size="13">
+<text x="54" y="34" text-anchor="end">1.0</text>
+<text x="54" y="154" text-anchor="end">0.5</text>
+<text x="54" y="274" text-anchor="end">0</text>
+<text x="65" y="290" text-anchor="middle">0</text>
+<text x="160" y="290" text-anchor="middle">1</text>
+<text x="255" y="290" text-anchor="middle">2</text>
+<text x="350" y="290" text-anchor="middle">3</text>
+<text x="445" y="290" text-anchor="middle">4</text>
+<text x="540" y="290" text-anchor="middle">5</text>
+<text x="302.5" y="320" text-anchor="middle">Time</text>
+<text x="10" y="16">Share of A</text>
+</g>
+</svg>
+<p style="text-align:center;font-size:14px;opacity:0.8;">Figure 5. Schematic replicator trajectory for a strategy with a constant payoff advantage.</p>
+</div>
+```
+
+The higher-payoff strategy gradually becomes dominant when it is initially present.
+
+This simplified example illustrates the mechanism of replicator dynamics rather than a specific empirical population.
+
+### 13.5.2 Best-Response and Related Dynamics
+
+Best-response dynamics assume that agents revise their strategies toward currently optimal alternatives.
+
+Let
+
+$$
+B(x)
+=
+\arg\max_{y\in X}
+y^\top F(x).
+$$
+
+The best-response dynamic is represented by
+
+$$
+\dot{x}\in B(x)-x.
+$$
+
+When there is a unique best response, this expression becomes an ordinary adjustment equation.
+
+When several strategies are equally optimal, the best-response correspondence is set-valued, producing a differential inclusion.
+
+Best-response dynamics satisfy positive correlation and Nash stationarity.
+
+However, exact best responses may change discontinuously when relative payoffs change.
+
+#### Perturbed Best-Response Dynamics
+
+Perturbed best-response dynamics allow agents to make choices that do not always correspond to exact payoff maximization.
+
+One important example is the logit choice rule:
+
+$$
+B_i^\eta(x)
+=
+\frac{\exp(F_i(x)/\eta)}
+{\sum_{j=1}^{n}\exp(F_j(x)/\eta)},
+\qquad
+\eta>0.
+$$
+
+The corresponding evolutionary dynamic is
+
+$$
+\dot{x}_i=B_i^\eta(x)-x_i.
+$$
+
+The parameter $\eta$ determines the strength of the payoff perturbation.
+
+As $\eta$ becomes smaller, choices become more concentrated on strategies with the highest payoffs.
+
+As $\eta$ becomes larger, payoff differences have less influence on choice probabilities.
+
+Perturbed best-response dynamics are continuous under suitable conditions, but their rest points are perturbed equilibria rather than necessarily exact Nash equilibria.
+
+The chapter relates these equilibria to virtual payoffs and quantal response equilibria.
+
+### 13.5.3 Excess Payoff and Pairwise Comparison Dynamics
+
+#### Excess Payoff Dynamics
+
+Excess payoff measures the difference between a strategy's payoff and average population payoff.
+
+$$
+\hat F_i(x)
+=
+F_i(x)-\bar F(x).
+$$
+
+The Brown-von Neumann-Nash dynamic, also known as the BNN dynamic, is
+
+$$
+\dot{x}_i
+=
+[\hat F_i(x)]_+
+-
+x_i
+\sum_{j\in S}
+[\hat F_j(x)]_+.
+$$
+
+Strategies with positive excess payoffs attract agents.
+
+Unlike pure imitation, the BNN dynamic allows an unused strategy to gain population share when its payoff is sufficiently attractive.
+
+The BNN dynamic satisfies positive correlation and Nash stationarity.
+
+Its informational requirements are relatively strong because agents must evaluate strategies relative to population-average performance.
+
+#### Pairwise Comparison Dynamics
+
+Pairwise comparison dynamics assume that agents compare their current strategy with a candidate alternative.
+
+Agents may switch when the alternative offers a higher payoff.
+
+The Smith dynamic is based on the revision protocol
+
+$$
+\rho_{ij}(F(x),x)
+=
+[F_j(x)-F_i(x)]_+.
+$$
+
+Substituting into the mean dynamic gives
+
+$$
+\dot{x}_i
+=
+\sum_{j\in S}
+x_j[F_i(x)-F_j(x)]_+
+-
+x_i
+\sum_{j\in S}
+[F_j(x)-F_i(x)]_+.
+$$
+
+The Smith dynamic was originally introduced to study behavioral adjustment in highway networks.
+
+Unlike pure imitation, agents may consider alternatives that are not currently used by other agents.
+
+Consequently, pairwise comparison dynamics can satisfy both positive correlation and Nash stationarity without requiring the same level of aggregate payoff information as excess payoff dynamics.
+
+### Comparison of Evolutionary Dynamics
+
+The following table summarizes the main properties of the five representative dynamics discussed in the chapter.
+
+| Family | Representative dynamic | Continuous | Positive correlation | Nash stationarity |
+|---|---|:---:|:---:|:---:|
+| Imitation | Replicator | Yes | Yes | No |
+| Optimization | Best response | No | Yes | Yes |
+| Perturbed optimization | Logit | Yes | Approx. | Approx. |
+| Excess payoff | BNN | Yes | Yes | Yes |
+| Pairwise comparison | Smith | Yes | Yes | Yes |
+
+: {tbl-colwidths="[28,24,14,17,17]"}
+
+Adapted from Sandholm (2015), Table 13.3.
+
+The comparison demonstrates that the choice of evolutionary dynamic is not simply a mathematical convenience.
+
+Different dynamics represent different assumptions about individual behavior, information, exploration, and strategy revision.
+
+## 13.6 Potential Games
+
+Potential games are population games in which strategic incentives can be represented by a scalar-valued potential function.
+
+### 13.6.1 Population Games and Full Population Games
+
+The population simplex restricts the total population mass to one.
+
+However, when examining externalities and the effects of changes in individual strategy masses, it can be useful to extend payoff functions beyond the simplex.
+
+Such extensions allow researchers to investigate the marginal effects of one strategy's population on the payoff of another strategy.
+
+This provides the foundation for characterizing potential games through payoff derivatives.
+
+### 13.6.2 Definition and Characterization
+
+A potential game admits a differentiable function
+
+$$
+f:X\rightarrow\mathbb{R}
+$$
+
+whose directional changes represent the payoff incentives of the population game.
+
+For any feasible direction $z\in TX$,
+
+$$
+Df(x)[z]=z^\top F(x).
+$$
+
+For an appropriate differentiable extension, the potential property can be represented by
+
+$$
+\nabla f(x)=F(x).
+$$
+
+The essential idea is that individual strategic incentives are consistent with changes in a common scalar function.
+
+This mathematical structure allows the analysis of a multidimensional strategic system through a single potential function.
+
+### 13.6.3 Examples: Congestion Games
+
+Congestion games provide an important example of potential games.
+
+Using the network notation introduced earlier, a congestion game's potential function is
+
+$$
+f(x)
+=
+-\sum_{\ell\in L}
+\int_0^{u_\ell(x)}
+c_\ell(s)\,ds.
+$$
+
+The negative sign appears because the payoff is defined as negative travel cost.
+
+Differentiating with respect to a route's population share gives
+
+$$
+\frac{\partial f(x)}{\partial x_i}
+=
+-\sum_{\ell\in L_i}
+c_\ell(u_\ell(x))
+=
+F_i(x).
+$$
+
+The potential function therefore captures the route-choice incentives generated by network congestion.
+
+This formulation is closely connected to the classical optimization approach to traffic assignment developed by Beckmann, McGuire, and Winsten.
+
+Importantly, the potential function is not necessarily the total welfare of the population.
+
+For congestion games, minimizing integrated link costs generally differs from minimizing total system travel costs.
+
+### 13.6.4 Characterization of Equilibrium
+
+The potential function provides an alternative way to characterize Nash equilibria.
+
+A Nash equilibrium satisfies the first-order condition
+
+$$
+(y-x^*)^\top F(x^*)\leq 0
+\qquad
+\forall y\in X.
+$$
+
+In a potential game, this corresponds to a first-order condition for constrained maximization of the potential function.
+
+Every local maximizer of the potential is a Nash equilibrium.
+
+However, when the potential function is not concave, some Nash equilibria may be stationary points that are not local maximizers.
+
+If the potential function is concave, Nash equilibria coincide with its global maximizers.
+
+### 13.6.5 Global Convergence and Local Stability
+
+Consider an evolutionary dynamic
+
+$$
+\dot{x}=V^F(x).
+$$
+
+The rate of change of the potential function is
+
+$$
+\frac{df(x)}{dt}
+=
+F(x)^\top V^F(x).
+$$
+
+If the evolutionary dynamic satisfies positive correlation, the potential function increases whenever the population state is not stationary.
+
+$$
+V^F(x)\neq0
+\implies
+\frac{df(x)}{dt}>0.
+$$
+
+The potential function therefore acts as a strict increasing Lyapunov function.
+
+Under the regularity conditions stated in Theorem 13.6, all long-run limit points of a Lipschitz continuous evolutionary dynamic satisfying positive correlation are rest points.
+
+If the dynamic also satisfies Nash stationarity, these limit points are Nash equilibria.
+
+The existence of several equilibria means that the eventual outcome may still depend on the initial population state.
+
+```{=html}
+<div style="margin:24px auto;max-width:650px;">
+<svg viewBox="0 0 600 280" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="potential-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#96ded3"/>
+</marker>
+</defs>
+<line x1="50" y1="225" x2="560" y2="225" stroke="currentColor"/>
+<line x1="50" y1="225" x2="50" y2="25" stroke="currentColor"/>
+<path d="M50 190 C100 190 110 65 180 65 S250 175 300 175 S390 35 445 35 S515 180 550 190" fill="none" stroke="#9ed9e8" stroke-width="3"/>
+<circle cx="180" cy="65" r="6" fill="#96ded3"/>
+<circle cx="300" cy="175" r="5" fill="#d6a875"/>
+<circle cx="445" cy="35" r="6" fill="#96ded3"/>
+<path d="M245 125 L200 79" stroke="#96ded3" stroke-width="2" marker-end="url(#potential-arrow)"/>
+<path d="M350 130 L403 60" stroke="#96ded3" stroke-width="2" marker-end="url(#potential-arrow)"/>
+<text x="180" y="45" fill="currentColor" font-size="13" text-anchor="middle">Local maximum</text>
+<text x="445" y="20" fill="currentColor" font-size="13" text-anchor="middle">Global maximum</text>
+<text x="300" y="200" fill="#d6a875" font-size="13" text-anchor="middle">Local minimum</text>
+<text x="300" y="260" fill="currentColor" font-size="15" text-anchor="middle">Population state</text>
+<text x="10" y="15" fill="currentColor" font-size="14">Potential</text>
+</svg>
+<p style="text-align:center;font-size:14px;opacity:0.8;">Figure 6. Schematic potential landscape with multiple possible attracting states.</p>
+</div>
+```
+
+Under the conditions of Theorem 13.7, a population state is asymptotically stable when it is a local maximizer of potential and is isolated within the Nash equilibrium set.
+
+These results establish a strong relationship between the mathematical structure of a game and the long-run behavior of evolutionary dynamics.
+
+### 13.6.6 Local Stability of Strict Equilibria
+
+A strict equilibrium is a pure population state at which the active strategy provides a strictly higher payoff than every alternative.
+
+For state $e_k$,
+
+$$
+F_k(e_k)>F_j(e_k)
+$$
+
+for every $j\neq k$.
+
+The chapter shows that strict equilibria can be locally asymptotically stable under dynamics satisfying strong positive correlation, provided the equilibrium is an isolated rest point.
+
+This extends the stability discussion beyond potential games.
+
+## 13.7 ESS and Contractive Games
+
+### 13.7.1 Evolutionarily Stable States
+
+The concept of evolutionary stability originated in evolutionary biology.
+
+An evolutionarily stable strategy describes a population that can resist invasion by agents adopting alternative strategies.
+
+Sandholm reformulates this concept for population games, where the population may contain agents using different pure strategies.
+
+A population state $x^*$ is an evolutionarily stable state (ESS) if, for every sufficiently close alternative state $y\neq x^*$,
+
+$$
+(y-x^*)^\top F(y)<0.
+$$
+
+Equivalently, an ESS is a Nash equilibrium with an additional local stability condition.
+
+The extra condition addresses situations in which other strategies are equally attractive at the equilibrium state but become less successful following a perturbation.
+
+Therefore, the ESS concept strengthens the Nash equilibrium condition.
+
+The chapter also introduces a regular ESS, which imposes additional conditions involving quasistrictness and first-order stability.
+
+Regularity provides sufficient conditions for establishing local stability under broader classes of evolutionary dynamics.
+
+### 13.7.2 Contractive Games
+
+A population game is contractive if
+
+$$
+(y-x)^\top[F(y)-F(x)]
+\leq0
+$$
+
+for all population states $x,y\in X$.
+
+The game is strictly contractive if the inequality is strict whenever $x\neq y$.
+
+If the expression always equals zero, the game is called conservative or null contractive.
+
+For continuously differentiable payoff functions, contractiveness can be characterized through the derivative matrix:
+
+$$
+z^\top DF(x)z\leq0
+$$
+
+for all tangent directions $z\in TX$.
+
+The condition captures a form of self-defeating externalities: changes in population behavior generate payoff changes that tend to counteract those changes.
+
+When a game is both a potential game and contractive, its potential function is concave.
+
+### 13.7.3 Examples
+
+Congestion games with increasing link costs are important examples of contractive games.
+
+As more agents use a particular alternative, its payoff tends to decline.
+
+This creates incentives to move toward less congested alternatives.
+
+Symmetric zero-sum matching games can provide examples of conservative games.
+
+In these games, the contractive inequality holds with equality rather than strictly.
+
+The distinction is important because weak contractiveness does not provide the same convergence guarantees as strict contractiveness for every dynamic.
+
+### 13.7.4 Equilibrium in Contractive Games
+
+A globally neutrally stable state satisfies
+
+$$
+(y-x^*)^\top F(y)\leq0
+$$
+
+for every $y\in X$.
+
+The chapter establishes that in contractive games, the Nash equilibrium set coincides with the set of globally neutrally stable states.
+
+Consequently, the Nash equilibrium set is convex.
+
+In strictly contractive games, the Nash equilibrium is unique and is a globally evolutionarily stable state.
+
+### 13.7.5 Global Convergence and Local Stability
+
+The chapter develops convergence results for different evolutionary dynamics in contractive games.
+
+For the replicator dynamic, an important Lyapunov function is
+
+$$
+H_{x^*}(x)
+=
+\sum_{i\in\operatorname{supp}(x^*)}
+x_i^*
+\log\left(\frac{x_i^*}{x_i}\right).
+$$
+
+This function is defined for population states whose support contains the support of $x^*$.
+
+The function is nonnegative and equals zero at $x=x^*$.
+
+Under the replicator dynamic,
+
+$$
+\frac{dH_{x^*}(x)}{dt}
+=
+(x-x^*)^\top F(x).
+$$
+
+When $x^*$ is a globally evolutionarily stable state, this derivative is strictly negative away from equilibrium.
+
+The function therefore establishes convergence toward $x^*$ for initial states with the required support.
+
+Other evolutionary dynamics require different Lyapunov functions.
+
+| Dynamic | Main Lyapunov construction |
+|---|---|
+| Replicator | Relative entropy |
+| Best response | Maximum excess payoff |
+| Logit | Perturbed payoff gap |
+| BNN | Sum of squared positive excess payoffs |
+| Smith | Population-weighted squared positive pairwise payoff differences |
+
+: {tbl-colwidths="[30,70]"}
+
+Adapted from Sandholm (2015), Table 13.4.
+
+The chapter establishes convergence results for suitable target and pairwise comparison dynamics in contractive games.
+
+For perturbed best-response dynamics, the relevant limiting objects are perturbed equilibria.
+
+Local stability results are also developed for regular evolutionarily stable states.
+
+The main implication is that convergence depends jointly on the properties of the game and the properties of the evolutionary dynamic.
+
+## 13.8 Iterative Solution Concepts, Supermodular Games, and Equilibrium Selection
+
+### 13.8.1 Iterated Strict Dominance and Never-a-Best-Response
+
+Traditional game theory uses strict dominance and rationalizability to eliminate strategies that cannot be justified by rational decision-making.
+
+Evolutionary game theory asks whether such strategies disappear through gradual behavioral adjustment.
+
+For imitative dynamics, the chapter establishes that strictly dominated strategies vanish along interior solution trajectories.
+
+Suppose strategy $j$ strictly dominates strategy $i$:
+
+$$
+F_j(x)>F_i(x)
+\qquad
+\forall x\in X.
+$$
+
+Using the percentage growth representation,
+
+$$
+\dot{x}_i=x_iG_i(x),
+$$
+
+the relative population share satisfies
+
+$$
+\frac{d}{dt}
+\left(\frac{x_i}{x_j}\right)
+=
+\frac{x_i}{x_j}
+[G_i(x)-G_j(x)].
+$$
+
+When the imitative dynamic preserves the ordering of payoffs, the dominated strategy has a lower relative growth rate.
+
+Under the conditions described in the chapter, its population share converges to zero.
+
+Best-response dynamics also respect iterative solution concepts by reducing the use of strategies that cannot be optimal responses.
+
+However, this elimination property does not extend to all evolutionary dynamics.
+
+### 13.8.2 Supermodular Games and Perturbed Best-Response Dynamics
+
+Supermodular games are associated with strategic complementarity.
+
+In these games, an increase in the strategies selected by other agents can make higher strategies more attractive.
+
+This can produce mutually reinforcing behavioral changes.
+
+Examples include technology adoption, participation decisions, and other environments involving positive strategic feedback.
+
+The chapter connects supermodular games with the theory of cooperative differential equations.
+
+Under appropriate assumptions, monotonicity properties of the resulting dynamics provide useful information about their long-run behavior.
+
+This creates a connection between traditional equilibrium analysis and dynamic adjustment processes.
+
+The relevant conclusions depend on the particular game structure and perturbed best-response rule.
+
+Strategic complementarity alone should not be interpreted as a guarantee of unique equilibrium.
+
+### 13.8.3 Iterated p-Dominance and Equilibrium Selection
+
+Some games have several strict equilibria.
+
+Equilibrium existence alone cannot explain which equilibrium is likely to emerge.
+
+The concept of p-dominance provides a way to characterize strategies that remain optimal when a sufficiently large proportion of other agents select a particular strategy or belong to a particular strategy set.
+
+The chapter examines equilibrium selection through sampling best-response dynamics.
+
+Under these dynamics, agents observe a sample of other agents and choose a best response to the sampled behavior.
+
+The size of the sample influences how agents respond to the overall population state.
+
+Under suitable p-dominance conditions, sampling best-response dynamics can select a particular equilibrium even when several strict equilibria exist.
+
+This approach demonstrates how behavioral rules may resolve equilibrium selection problems that cannot be resolved by static Nash equilibrium analysis alone.
+
+## 13.9 Nonconvergence of Evolutionary Dynamics
+
+Evolutionary adjustment does not always lead to Nash equilibrium.
+
+Even when individual agents respond to payoff incentives, their collective behavior may generate persistent cycles or more complex dynamic patterns.
+
+### 13.9.1 Examples of Nonconvergence
+
+Rock-Paper-Scissors provides a familiar example.
+
+Consider the payoff matrix
+
+$$
+A=
+\begin{pmatrix}
+0&-1&1\\
+1&0&-1\\
+-1&1&0
+\end{pmatrix}.
+$$
+
+The corresponding population game is
+
+$$
+F(x)=Ax.
+$$
+
+The interior Nash equilibrium is
+
+$$
+x^*=
+\left(
+\frac13,\frac13,\frac13
+\right).
+$$
+
+Nevertheless, under the standard replicator dynamic, interior trajectories that do not begin at equilibrium cycle around this state rather than converging to it.
+
+```{=html}
+<div style="margin:24px auto;max-width:550px;">
+<svg viewBox="0 0 520 390" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="cycle-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+<path d="M0 0 L7 3.5 L0 7 Z" fill="#9ed9e8"/>
+</marker>
+</defs>
+<polygon points="260,35 45,330 475,330" fill="#365e70" fill-opacity="0.25" stroke="#7499ac" stroke-width="2"/>
+<path d="M260 112 C175 125 100 260 170 298 C245 335 410 310 405 252 C397 185 315 110 260 112 Z" fill="none" stroke="#7499ac" stroke-width="2"/>
+<path d="M260 155 C205 160 155 250 205 280 C255 310 365 275 355 235 C345 195 300 155 260 155 Z" fill="none" stroke="#9ed9e8" stroke-width="2.5"/>
+<path d="M260 195 C230 195 210 235 235 255 C260 275 310 250 300 230 C290 210 280 195 260 195 Z" fill="none" stroke="#96ded3" stroke-width="2"/>
+<path d="M180 211 L168 240" stroke="#9ed9e8" stroke-width="2" marker-end="url(#cycle-arrow)"/>
+<path d="M278 289 L306 283" stroke="#9ed9e8" stroke-width="2" marker-end="url(#cycle-arrow)"/>
+<path d="M340 202 L320 180" stroke="#9ed9e8" stroke-width="2" marker-end="url(#cycle-arrow)"/>
+<circle cx="260" cy="231.67" r="6" fill="#d6a875"/>
+<text x="270" y="224" fill="#d6a875" font-size="13">Nash equilibrium</text>
+<g fill="currentColor" font-size="15">
+<text x="260" y="20" text-anchor="middle">Rock</text>
+<text x="45" y="355" text-anchor="middle">Paper</text>
+<text x="475" y="355" text-anchor="middle">Scissors</text>
+</g>
+</svg>
+<p style="text-align:center;font-size:14px;opacity:0.8;">Figure 7. Schematic cycling around the interior equilibrium in Rock-Paper-Scissors.</p>
+</div>
+```
+
+The figure represents the qualitative behavior of cycling trajectories; it is not a numerical phase portrait.
+
+Other examples discussed in the chapter demonstrate that more complicated payoff structures can generate persistent periodic orbits and chaotic behavior.
+
+Different revision protocols may produce different outcomes even when the underlying population game is identical.
+
+### 13.9.2 Survival of Strictly Dominated Strategies
+
+A common intuition is that strategies offering consistently inferior payoffs should eventually disappear.
+
+This is true for certain evolutionary dynamics, including the imitative dynamics considered earlier.
+
+However, the chapter establishes that strictly dominated strategies may survive under other evolutionary adjustment processes.
+
+In particular, dynamic selection can depend not only on relative strategic payoffs but also on the mechanisms through which agents enter and leave strategies.
+
+Persistent disequilibrium behavior can allow inferior strategies to maintain positive population shares.
+
+The result challenges the assumption that all adaptive processes necessarily reproduce traditional rationality-based solution concepts.
+
+It also emphasizes the importance of specifying the revision protocol explicitly.
+
+## 13.10 Connections and Further Developments
+
+### 13.10.1 Connections with Stochastic Stability Theory
+
+Deterministic evolutionary dynamics approximate population behavior over finite time horizons when populations are sufficiently large.
+
+Stochastic stability theory instead investigates long-run behavior in stochastic evolutionary processes.
+
+A population may occasionally leave an attracting state because of random changes, mistakes, or experimentation.
+
+Consequently, an equilibrium that is locally stable under deterministic dynamics is not necessarily the equilibrium selected by long-run stochastic analysis.
+
+These two approaches answer related but different questions.
+
+| Deterministic dynamics | Stochastic stability |
+|---|---|
+| Studies aggregate adjustment trajectories | Studies long-run behavior of stochastic processes |
+| Focuses on convergence and attraction | Focuses on persistent states under small noise or large-population limits |
+| Typically uses differential equations | Typically uses Markov processes and limiting distributions |
+
+: {tbl-colwidths="[50,50]"}
+
+### 13.10.2 Connections with Models of Heuristic Learning
+
+Evolutionary dynamics can also be connected to models of learning.
+
+Agents may revise their beliefs or strategies based on previous observations, realized outcomes, and interactions with other agents.
+
+Such learning models provide alternative explanations for how strategic behavior changes over time.
+
+The chapter discusses connections between population dynamics and learning rules without treating these approaches as identical.
+
+The distinction concerns whether the model directly specifies population-level adjustment or derives behavior from individual learning processes.
+
+### 13.10.3 Games with Continuous Strategy Sets
+
+The main population game framework in the chapter uses finite strategy sets.
+
+However, evolutionary approaches can also be extended to continuous choices.
+
+Examples include continuous investment levels, prices, production quantities, and other decision variables.
+
+When strategies are continuous, population states are represented by probability distributions over strategy spaces rather than finite-dimensional vectors.
+
+This makes the mathematical analysis more demanding.
+
+### 13.10.4 Extensive-Form Games and Set-Valued Solution Concepts
+
+The chapter also discusses connections with extensive-form games, where strategic interactions occur through sequential decisions.
+
+Evolutionary adjustment in such games may concern complete contingent plans rather than isolated actions.
+
+Set-valued solution concepts can become useful when long-run behavior cannot be represented adequately by a single equilibrium state.
+
+These developments extend evolutionary analysis beyond simple finite normal-form settings.
+
+### 13.10.5 Applications
+
+Population games and evolutionary dynamics have applications across economics, transportation, computer science, sociology, and other disciplines.
+
+They are particularly useful when:
+
+- A large number of agents interact.
+- Individual payoffs depend on aggregate behavior.
+- Agents revise their choices gradually.
+- The adjustment process itself is relevant to the research question.
+
+Transportation networks provide an important application because congestion creates interdependence between individual route choices.
+
+Evolutionary dynamics allow the analysis of how traffic patterns adjust over time, rather than only identifying the equilibrium distribution of traffic.
+
+## Key Concepts and Mathematical Framework
+
+The following table summarizes the principal mathematical objects introduced in the chapter.
+
+| Concept | Mathematical representation |
+|---|---|
+| Population state | $x\in X$ |
+| Strategy payoff | $F_i(x)$ |
+| Average population payoff | $\bar F(x)=\sum_i x_iF_i(x)$ |
+| Revision protocol | $\rho_{ij}^F(x)$ |
+| Evolutionary dynamic | $\dot{x}=V^F(x)$ |
+| Replicator dynamic | $\dot{x}_i=x_i(F_i-\bar F)$ |
+| Best-response dynamic | $\dot{x}\in B(x)-x$ |
+| Positive correlation | $V^F(x)^\top F(x)>0$ when $V^F(x)\neq0$ |
+| Nash stationarity | $V^F(x)=0\iff x\in NE(F)$ |
+| Potential game | $Df(x)[z]=z^\top F(x)$ |
+| Contractive game | $(y-x)^\top(F(y)-F(x))\leq0$ |
+
+: {tbl-colwidths="[38,62]"}
+
+## Key Takeaways
+
+### 1. Equilibrium and evolution are different analytical questions
+
+Nash equilibrium identifies mutually consistent strategic outcomes. Evolutionary dynamics examine how population behavior changes and whether such outcomes can emerge through behavioral adjustment.
+
+### 2. Population states are aggregate distributions
+
+A population state describes the proportion of agents using each strategy. Although the mathematics resembles mixed strategies, the behavioral interpretation is different.
+
+### 3. Revision protocols provide behavioral foundations
+
+Different assumptions about imitation, optimization, comparison, and exploration produce different aggregate evolutionary dynamics.
+
+### 4. The replicator equation describes relative strategic success
+
+Strategies with above-average payoffs increase their population shares when they are initially present. However, pure imitation cannot introduce strategies that are absent from the population.
+
+### 5. Rest points are not necessarily Nash equilibria
+
+Stationary behavior may result from restrictions on the adjustment mechanism rather than the absence of profitable alternatives.
+
+### 6. Potential games provide strong convergence results
+
+A potential function summarizes strategic incentives and can serve as a Lyapunov function for analyzing the long-run behavior of suitable dynamics.
+
+### 7. Contractive games provide another foundation for stability
+
+Contractive payoff structures admit useful equilibrium and convergence characterizations. Strict contractiveness guarantees a unique Nash equilibrium.
+
+### 8. Evolutionary stability strengthens Nash equilibrium
+
+An evolutionarily stable state must satisfy additional conditions concerning nearby population states and strategic perturbations.
+
+### 9. Convergence is not universal
+
+Evolutionary dynamics may generate cycling, persistent disequilibrium, or chaotic behavior. Some adjustment processes may even allow strictly dominated strategies to survive.
+
+### 10. Behavioral assumptions matter
+
+The same population game may produce different trajectories under different revision protocols. Researchers must therefore justify both the strategic environment and the behavioral adjustment mechanism.
+
+## Relevance to Transportation Planning
+
+This section provides additional interpretations of the chapter's concepts in transportation planning.
+
+### Route Choice and Traffic Assignment
+
+Population games provide a natural framework for representing route choice among large numbers of commuters.
+
+Each route is a strategy, and the proportion of commuters using each route represents the population state.
+
+Payoffs can be defined as negative generalized travel costs.
+
+$$
+F_i(x)=-C_i(x).
+$$
+
+Travelers may gradually switch routes in response to differences in observed or perceived travel costs.
+
+At a user equilibrium, no traveler can reduce their travel cost through a unilateral route change.
+
+Evolutionary dynamics provide a framework for studying the adjustment process toward such an equilibrium.
+
+### Illustrative Two-Route Model
+
+Consider a network with two alternative routes.
+
+Let $x$ represent the proportion of travelers using Route A.
+
+The share using Route B is $1-x$.
+
+Suppose travel costs are
+
+$$
+C_A(x)=10+20x
+$$
+
+and
+
+$$
+C_B(x)=15+10(1-x).
+$$
+
+At an interior user equilibrium,
+
+$$
+C_A(x^*)=C_B(x^*).
+$$
+
+Therefore,
+
+$$
+10+20x^*
+=
+25-10x^*.
+$$
+
+Solving gives
+
+$$
+x^*=0.5.
+$$
+
+At equilibrium, both routes have a travel cost of 20.
+
+```{=html}
+<div style="margin:24px auto;max-width:650px;">
+<svg viewBox="0 0 600 350" width="100%" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#628391" stroke-width="0.8" stroke-dasharray="4 4">
+<line x1="65" y1="150" x2="540" y2="150"/>
+<line x1="302.5" y1="30" x2="302.5" y2="270"/>
+</g>
+<line x1="65" y1="270" x2="540" y2="270" stroke="currentColor"/>
+<line x1="65" y1="270" x2="65" y2="30" stroke="currentColor"/>
+<path d="M65 270 L540 30" fill="none" stroke="#9ed9e8" stroke-width="3"/>
+<path d="M65 90 L540 210" fill="none" stroke="#d6a875" stroke-width="3"/>
+<circle cx="302.5" cy="150" r="6" fill="#96ded3"/>
+<text x="315" y="135" fill="#96ded3" font-size="15">User equilibrium</text>
+<text x="315" y="160" fill="currentColor" font-size="13">x = 0.5, cost = 20</text>
+<text x="410" y="55" fill="#9ed9e8" font-size="14">Route A</text>
+<text x="420" y="205" fill="#d6a875" font-size="14">Route B</text>
+<g fill="currentColor" font-size="13">
+<text x="54" y="274" text-anchor="end">10</text>
+<text x="54" y="214" text-anchor="end">15</text>
+<text x="54" y="154" text-anchor="end">20</text>
+<text x="54" y="94" text-anchor="end">25</text>
+<text x="54" y="34" text-anchor="end">30</text>
+<text x="65" y="290" text-anchor="middle">0</text>
+<text x="302.5" y="290" text-anchor="middle">0.5</text>
+<text x="540" y="290" text-anchor="middle">1</text>
+<text x="302.5" y="325" text-anchor="middle">Population share using Route A</text>
+<text x="10" y="16">Travel cost</text>
+</g>
+</svg>
+<p style="text-align:center;font-size:14px;opacity:0.8;">Figure 8. Illustrative equilibrium in a two-route congestion game.</p>
+</div>
+```
+
+Using negative travel costs as payoffs,
+
+$$
+F_A(x)=-10-20x
+$$
+
+and
+
+$$
+F_B(x)=-25+10x.
+$$
+
+The two-strategy replicator dynamic becomes
+
+$$
+\dot{x}
+=
+x(1-x)[F_A(x)-F_B(x)].
+$$
+
+Substituting the payoff functions gives
+
+$$
+\dot{x}
+=
+x(1-x)(15-30x).
+$$
+
+For interior population states:
+
+- When $x<0.5$, Route A is more attractive and its population share increases.
+- When $x>0.5$, Route B is more attractive and Route A's population share decreases.
+- When $x=0.5$, both routes provide equal payoffs.
+
+The interior population trajectory therefore converges toward the user equilibrium.
+
+The boundary states remain stationary under pure replicator dynamics because unused strategies cannot emerge through imitation alone.
+
+This hypothetical example demonstrates how evolutionary dynamics can describe the adjustment of route-choice behavior.
+
+### Transportation Network Development
+
+The framework may also provide insights into transportation network development when multiple interacting agents gradually revise their investment or development strategies.
+
+For example, transport providers, developers, and other organizations may respond to changes in aggregate conditions and the actions of other participants.
+
+However, the applicability of evolutionary game theory depends on the decision environment.
+
+| Research problem | Potential analytical framework |
+|---|---|
+| A single authority chooses whether to construct a railway | Individual structural decision model |
+| Several organizations make interdependent investment decisions | Strategic game |
+| A large population gradually revises travel behavior | Population game and evolutionary dynamics |
+| Long-run interactions between aggregate development decisions | Evolutionary framework, if the population and revision assumptions are appropriate |
+
+: {tbl-colwidths="[55,45]"}
+
+The presence of changes over time does not automatically justify evolutionary game theory.
+
+An appropriate application requires a clearly defined population, strategy set, payoff function, and behavioral revision mechanism.
+
+This distinction is important when selecting a methodological framework for transportation research.
+
+## Reference
+
+Sandholm, W. H. (2015). Population games and deterministic evolutionary dynamics. In H. P. Young & S. Zamir (Eds.), *Handbook of Game Theory with Economic Applications* (Vol. 4, pp. 703–778). Elsevier.
+
+[https://doi.org/10.1016/B978-0-444-53766-9.00013-6](https://doi.org/10.1016/B978-0-444-53766-9.00013-6)
+
+---
+
+[Back to Chapter Notes](index.qmd)
+
+[Back to Learning Notes](../learning.qmd)

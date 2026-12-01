@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter 2 — Introducing Uncertainty and Time – Research Progress</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a0c08ee2b502cc8e3fcaf610fb728c8f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-4831b88cb7311e93ad8c32bfc2391ddd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Research Progress</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-home" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Home</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-home">    
+        <li>
+    <a class="dropdown-item" href="../index.html">
+ <span class="dropdown-text">Profile</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../thesis.html">
+ <span class="dropdown-text">Master’s Thesis</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../weekly.html"> 
+<span class="menu-text">Weekly Reports</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../literature.html"> 
+<span class="menu-text">Literature Review</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../learning.html"> 
+<span class="menu-text">Learning Notes</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#risk-nature-and-random-outcomes" id="toc-risk-nature-and-random-outcomes" class="nav-link" data-scroll-target="#risk-nature-and-random-outcomes">2.1 Risk, Nature, and Random Outcomes</a>
+  <ul class="collapse">
+  <li><a href="#finite-outcomes-and-simple-lotteries" id="toc-finite-outcomes-and-simple-lotteries" class="nav-link" data-scroll-target="#finite-outcomes-and-simple-lotteries">2.1.1 Finite Outcomes and Simple Lotteries</a></li>
+  <li><a href="#compound-lotteries" id="toc-compound-lotteries" class="nav-link" data-scroll-target="#compound-lotteries">2.1.2 Compound Lotteries</a></li>
+  <li><a href="#continuous-outcomes" id="toc-continuous-outcomes" class="nav-link" data-scroll-target="#continuous-outcomes">2.1.3 Continuous Outcomes</a></li>
+  </ul></li>
+  <li><a href="#evaluating-random-outcomes" id="toc-evaluating-random-outcomes" class="nav-link" data-scroll-target="#evaluating-random-outcomes">2.2 Evaluating Random Outcomes</a>
+  <ul class="collapse">
+  <li><a href="#expected-payoff-the-discrete-case" id="toc-expected-payoff-the-discrete-case" class="nav-link" data-scroll-target="#expected-payoff-the-discrete-case">2.2.1 Expected Payoff: The Discrete Case</a></li>
+  <li><a href="#expected-payoff-the-continuous-case" id="toc-expected-payoff-the-continuous-case" class="nav-link" data-scroll-target="#expected-payoff-the-continuous-case">2.2.2 Expected Payoff: The Continuous Case</a></li>
+  <li><a href="#preferences-over-lotteries" id="toc-preferences-over-lotteries" class="nav-link" data-scroll-target="#preferences-over-lotteries">2.2.3 Preferences over Lotteries</a></li>
+  <li><a href="#risk-attitudes" id="toc-risk-attitudes" class="nav-link" data-scroll-target="#risk-attitudes">2.2.4 Risk Attitudes</a></li>
+  <li><a href="#illustrative-example" id="toc-illustrative-example" class="nav-link" data-scroll-target="#illustrative-example">Illustrative Example</a></li>
+  </ul></li>
+  <li><a href="#rational-decision-making-with-uncertainty" id="toc-rational-decision-making-with-uncertainty" class="nav-link" data-scroll-target="#rational-decision-making-with-uncertainty">2.3 Rational Decision Making with Uncertainty</a>
+  <ul class="collapse">
+  <li><a href="#rationality-revisited" id="toc-rationality-revisited" class="nav-link" data-scroll-target="#rationality-revisited">2.3.1 Rationality Revisited</a></li>
+  <li><a href="#maximizing-expected-payoffs" id="toc-maximizing-expected-payoffs" class="nav-link" data-scroll-target="#maximizing-expected-payoffs">2.3.2 Maximizing Expected Payoffs</a></li>
+  <li><a href="#illustrative-investment-example" id="toc-illustrative-investment-example" class="nav-link" data-scroll-target="#illustrative-investment-example">Illustrative Investment Example</a></li>
+  </ul></li>
+  <li><a href="#decisions-over-time" id="toc-decisions-over-time" class="nav-link" data-scroll-target="#decisions-over-time">2.4 Decisions over Time</a>
+  <ul class="collapse">
+  <li><a href="#backward-induction" id="toc-backward-induction" class="nav-link" data-scroll-target="#backward-induction">2.4.1 Backward Induction</a></li>
+  <li><a href="#discounting-future-payoffs" id="toc-discounting-future-payoffs" class="nav-link" data-scroll-target="#discounting-future-payoffs">2.4.2 Discounting Future Payoffs</a></li>
+  </ul></li>
+  <li><a href="#an-application-consumption-over-time" id="toc-an-application-consumption-over-time" class="nav-link" data-scroll-target="#an-application-consumption-over-time">2.5 An Application: Consumption over Time</a></li>
+  <li><a href="#theory-versus-practice" id="toc-theory-versus-practice" class="nav-link" data-scroll-target="#theory-versus-practice">2.6 Theory versus Practice</a></li>
+  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways">Key Takeaways</a></li>
+  <li><a href="#relevance-to-transportation-planning" id="toc-relevance-to-transportation-planning" class="nav-link" data-scroll-target="#relevance-to-transportation-planning">Relevance to Transportation Planning</a></li>
+  <li><a href="#reference" id="toc-reference" class="nav-link" data-scroll-target="#reference">Reference</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Chapter 2 — Introducing Uncertainty and Time</h1>
+<p class="subtitle lead">Steven Tadelis | Game Theory: An Introduction (2013)</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../tadelis/index.html">← Back to Chapter Notes</a></p>
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>Chapter 1 introduced rational decision-making under deterministic conditions, where each action produces a known outcome.</p>
+<p>Chapter 2 extends this framework by introducing uncertainty and time. In many real-world situations, a decision-maker cannot predict the exact consequences of an action. Instead, each action may lead to several possible outcomes with different probabilities.</p>
+<p>Furthermore, decisions may occur sequentially, and their consequences may materialize at different points in time.</p>
+<p>The chapter develops a framework for evaluating uncertain outcomes, understanding attitudes toward risk, and making optimal decisions over time.</p>
+</section>
+<section id="risk-nature-and-random-outcomes" class="level2">
+<h2 class="anchored" data-anchor-id="risk-nature-and-random-outcomes">2.1 Risk, Nature, and Random Outcomes</h2>
+<p>Under uncertainty, an action does not necessarily produce a single outcome. Instead, it generates a probability distribution over possible outcomes.</p>
+<p>The decision-making framework therefore expands from a deterministic relationship to a probabilistic one.</p>
+<div style="margin:24px auto;max-width:720px;">
+<svg viewbox="0 0 650 150" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="unc-arrow" markerwidth="8" markerheight="8" refx="7" refy="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#7499ac"></path>
+</marker>
+</defs>
+<rect x="10" y="40" width="160" height="65" rx="7" fill="#365e70" stroke="#7499ac"></rect>
+<rect x="245" y="40" width="160" height="65" rx="7" fill="#365e70" stroke="#7499ac"></rect>
+<rect x="480" y="5" width="160" height="55" rx="7" fill="#365e70"></rect>
+<rect x="480" y="90" width="160" height="55" rx="7" fill="#365e70"></rect>
+<text x="90" y="79" fill="white" font-size="16" text-anchor="middle">Action</text>
+<text x="325" y="79" fill="white" font-size="16" text-anchor="middle">Nature</text>
+<text x="560" y="37" fill="white" font-size="15" text-anchor="middle">Outcome 1</text>
+<text x="560" y="122" fill="white" font-size="15" text-anchor="middle">Outcome 2</text>
+<path d="M175 72 L240 72" stroke="#7499ac" stroke-width="2" marker-end="url(#unc-arrow)"></path>
+<path d="M410 72 L475 32" stroke="#7499ac" stroke-width="2" marker-end="url(#unc-arrow)"></path>
+<path d="M410 72 L475 117" stroke="#7499ac" stroke-width="2" marker-end="url(#unc-arrow)"></path>
+<text x="445" y="34" font-size="13" fill="currentColor">p</text>
+<text x="425" y="126" font-size="13" fill="currentColor">1-p</text>
+</svg>
+<p style="text-align:center;font-size:14px;opacity:0.8;">Figure 1. Decision-making under uncertainty.</p>
+</div>
+<section id="finite-outcomes-and-simple-lotteries" class="level3">
+<h3 class="anchored" data-anchor-id="finite-outcomes-and-simple-lotteries">2.1.1 Finite Outcomes and Simple Lotteries</h3>
+<p>When the set of possible outcomes is finite, uncertainty can be represented using a lottery.</p>
+<p>Let</p>
+<p><span class="math display">\[
+X=\{x_1,x_2,\ldots,x_n\}
+\]</span></p>
+<p>be the set of possible outcomes.</p>
+<p>A lottery specifies a probability distribution:</p>
+<p><span class="math display">\[
+p=(p_1,p_2,\ldots,p_n)
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+p_i\geq 0,
+\qquad
+\sum_{i=1}^{n}p_i=1.
+\]</span></p>
+<p>The probability distribution may depend on the action selected by the decision-maker.</p>
+<p>We can therefore express the probability of outcome <span class="math inline">\(x_i\)</span> conditional on action <span class="math inline">\(a\)</span> as</p>
+<p><span class="math display">\[
+p(x_i\mid a).
+\]</span></p>
+<p>Choosing an action can thus be understood as choosing a lottery over possible outcomes.</p>
+<p>The textbook introduces Nature as a device for representing random events in a decision tree. Unlike a strategic player, Nature selects outcomes according to specified probabilities rather than maximizing a payoff.</p>
+</section>
+<section id="compound-lotteries" class="level3">
+<h3 class="anchored" data-anchor-id="compound-lotteries">2.1.2 Compound Lotteries</h3>
+<p>A compound lottery involves more than one stage of uncertainty.</p>
+<p>For example, an infrastructure project may first receive regulatory approval. Conditional on approval, the project may then experience either high or low demand.</p>
+<p>The probability of a particular sequence of outcomes is obtained by multiplying the relevant conditional probabilities.</p>
+<p><span class="math display">\[
+P(A\cap B)=P(A)P(B\mid A).
+\]</span></p>
+<p>A compound lottery can be reduced to a simple lottery by calculating the final probability of each terminal outcome and adding probabilities when several paths lead to the same outcome.</p>
+<p>This reduction makes multistage uncertainty easier to evaluate.</p>
+</section>
+<section id="continuous-outcomes" class="level3">
+<h3 class="anchored" data-anchor-id="continuous-outcomes">2.1.3 Continuous Outcomes</h3>
+<p>In many decision problems, outcomes are not limited to a finite number of possibilities.</p>
+<p>For example, future traffic demand, construction costs, and population growth may be represented as continuous random variables.</p>
+<p>A continuous lottery can be described through its cumulative distribution function:</p>
+<p><span class="math display">\[
+F(x)=P(X\leq x).
+\]</span></p>
+<p>When the distribution has a probability density function,</p>
+<p><span class="math display">\[
+f(x)=\frac{dF(x)}{dx}.
+\]</span></p>
+<p>The probability that an outcome falls within a given interval is</p>
+<p><span class="math display">\[
+P(a\leq X\leq b)
+=
+\int_a^b f(x)\,dx.
+\]</span></p>
+<p>The distribution of outcomes may also depend on the action chosen by the decision-maker.</p>
+</section>
+</section>
+<section id="evaluating-random-outcomes" class="level2">
+<h2 class="anchored" data-anchor-id="evaluating-random-outcomes">2.2 Evaluating Random Outcomes</h2>
+<p>Under deterministic conditions, the decision-maker compares the payoffs associated with individual outcomes.</p>
+<p>Under uncertainty, the decision-maker must compare entire probability distributions.</p>
+<section id="expected-payoff-the-discrete-case" class="level3">
+<h3 class="anchored" data-anchor-id="expected-payoff-the-discrete-case">2.2.1 Expected Payoff: The Discrete Case</h3>
+<p>The expected payoff is a probability-weighted average of the payoffs associated with possible outcomes.</p>
+<p><span class="math display">\[
+E[u(X)]
+=
+\sum_{i=1}^{n}p_i u(x_i).
+\]</span></p>
+<p>For a particular action <span class="math inline">\(a\)</span>, its expected payoff is</p>
+<p><span class="math display">\[
+v(a)
+=
+\sum_{i=1}^{n}p(x_i\mid a)u(x_i).
+\]</span></p>
+<p>Consider the following illustrative investment decision, using hypothetical values.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Outcome</th>
+<th style="text-align: right;">Probability</th>
+<th style="text-align: right;">Monetary payoff</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>High demand</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="even">
+<td>Low demand</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">-20</td>
+</tr>
+</tbody>
+</table>
+<p>If payoff equals monetary return, the expected payoff is</p>
+<p><span class="math display">\[
+E[X]=0.6(100)+0.4(-20)=52.
+\]</span></p>
+<p>Although the expected payoff is positive, the investment still involves a possibility of loss.</p>
+<p>Expected payoff is an evaluation of uncertain prospects, not a prediction that the realized outcome will equal the expected value.</p>
+</section>
+<section id="expected-payoff-the-continuous-case" class="level3">
+<h3 class="anchored" data-anchor-id="expected-payoff-the-continuous-case">2.2.2 Expected Payoff: The Continuous Case</h3>
+<p>For continuous outcomes with a probability density function <span class="math inline">\(f(x)\)</span>, expected payoff is calculated through integration.</p>
+<p><span class="math display">\[
+E[u(X)]
+=
+\int_{\underline{x}}^{\overline{x}}
+u(x)f(x)\,dx.
+\]</span></p>
+<p>The basic principle remains the same: outcomes receive weights according to their probability distribution.</p>
+<p>When the distribution depends on an action, we evaluate the expected payoff using the corresponding conditional distribution.</p>
+</section>
+<section id="preferences-over-lotteries" class="level3">
+<h3 class="anchored" data-anchor-id="preferences-over-lotteries">2.2.3 Preferences over Lotteries</h3>
+<p>Expected payoff provides a framework for comparing uncertain alternatives.</p>
+<p>Unlike deterministic choices, where payoff numbers only need to preserve the ranking of outcomes, expected utility also depends on the relative differences between payoff values.</p>
+<p>Suppose a payoff function <span class="math inline">\(u(x)\)</span> represents preferences over lotteries through expected utility.</p>
+<p>A positive affine transformation,</p>
+<p><span class="math display">\[
+\tilde{u}(x)=\alpha u(x)+\beta,
+\qquad \alpha&gt;0,
+\]</span></p>
+<p>preserves the expected utility ranking of lotteries.</p>
+<p>However, an arbitrary strictly increasing nonlinear transformation does not necessarily preserve those rankings.</p>
+<p>This is an important distinction between preferences over deterministic outcomes and preferences over lotteries.</p>
+<p>Expected utility is a theoretical benchmark for rational choice under uncertainty. Its descriptive validity depends on whether the decision-maker’s actual behavior satisfies the underlying assumptions.</p>
+</section>
+<section id="risk-attitudes" class="level3">
+<h3 class="anchored" data-anchor-id="risk-attitudes">2.2.4 Risk Attitudes</h3>
+<p>Individuals may evaluate uncertain outcomes differently even when the expected monetary returns are identical.</p>
+<p>Three fundamental attitudes toward risk are distinguished.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 25%">
+<col style="width: 55%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Risk attitude</th>
+<th>Utility function over wealth</th>
+<th>Preference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Risk averse</td>
+<td>Strictly concave</td>
+<td>Prefers a certain return to a nondegenerate lottery with the same expected return</td>
+</tr>
+<tr class="even">
+<td>Risk neutral</td>
+<td>Linear</td>
+<td>Indifferent between a certain return and a lottery with the same expected return</td>
+</tr>
+<tr class="odd">
+<td>Risk loving</td>
+<td>Strictly convex</td>
+<td>Prefers a nondegenerate lottery to a certain return with the same expected return</td>
+</tr>
+</tbody>
+</table>
+<div style="margin:25px auto;max-width:620px;">
+<svg viewbox="0 0 550 340" width="100%" xmlns="http://www.w3.org/2000/svg">
+<line x1="65" y1="280" x2="490" y2="280" stroke="currentColor" stroke-width="1.5"></line>
+<line x1="65" y1="280" x2="65" y2="25" stroke="currentColor" stroke-width="1.5"></line>
+<path d="M65 280 C105 125 300 60 465 40" stroke="#96ded3" stroke-width="3" fill="none"></path>
+<path d="M65 280 L465 40" stroke="#7499ac" stroke-width="3" fill="none"></path>
+<path d="M65 280 C250 270 410 180 465 40" stroke="#d6a875" stroke-width="3" fill="none"></path>
+<text x="235" y="75" font-size="15" fill="#96ded3">Risk averse</text>
+<text x="280" y="175" font-size="15" fill="#7499ac">Risk neutral</text>
+<text x="280" y="255" font-size="15" fill="#d6a875">Risk loving</text>
+<text x="12" y="20" font-size="15" fill="currentColor">Utility</text>
+<text x="275" y="320" font-size="15" fill="currentColor" text-anchor="middle">Wealth</text>
+</svg>
+<p style="text-align:center;font-size:14px;opacity:0.8;">Figure 2. Schematic utility functions for different risk attitudes.</p>
+</div>
+<p>For a strictly concave utility function, Jensen’s inequality implies</p>
+<p><span class="math display">\[
+E[u(X)]\leq u(E[X]).
+\]</span></p>
+<p>The inequality is strict for a nondegenerate lottery.</p>
+<p>This explains why a risk-averse individual may prefer a certain monetary return to an uncertain return with the same expected monetary value.</p>
+</section>
+<section id="illustrative-example" class="level3">
+<h3 class="anchored" data-anchor-id="illustrative-example">Illustrative Example</h3>
+<p>Consider two alternatives:</p>
+<ul>
+<li>Alternative A: Receive 50 with certainty.</li>
+<li>Alternative B: Receive either 0 or 100, each with probability 0.5.</li>
+</ul>
+<p>Both alternatives have an expected monetary return of 50.</p>
+<p>Suppose the decision-maker has the utility function</p>
+<p><span class="math display">\[
+u(x)=\sqrt{x}.
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+u(50)\approx 7.07,
+\]</span></p>
+<p>while</p>
+<p><span class="math display">\[
+E[u(X)]
+=
+0.5\sqrt{0}+0.5\sqrt{100}
+=
+5.
+\]</span></p>
+<p>The decision-maker prefers Alternative A because its utility is higher, despite both alternatives having the same expected monetary return.</p>
+<p>This is an illustration of risk aversion.</p>
+</section>
+</section>
+<section id="rational-decision-making-with-uncertainty" class="level2">
+<h2 class="anchored" data-anchor-id="rational-decision-making-with-uncertainty">2.3 Rational Decision Making with Uncertainty</h2>
+<section id="rationality-revisited" class="level3">
+<h3 class="anchored" data-anchor-id="rationality-revisited">2.3.1 Rationality Revisited</h3>
+<p>The rational choice framework can be extended naturally to uncertain outcomes.</p>
+<p>A rational decision-maker selects the action that maximizes expected payoff.</p>
+<p><span class="math display">\[
+a^*\in
+\arg\max_{a\in A}
+E[u(X)\mid a].
+\]</span></p>
+<p>The decision-maker is assumed to understand:</p>
+<ul>
+<li>The available actions.</li>
+<li>The possible outcomes.</li>
+<li>The probability distributions conditional on each action.</li>
+<li>Their preferences over outcomes.</li>
+</ul>
+<p>This assumption is important because an optimal decision depends on how the decision-maker evaluates the likelihood of different future outcomes.</p>
+</section>
+<section id="maximizing-expected-payoffs" class="level3">
+<h3 class="anchored" data-anchor-id="maximizing-expected-payoffs">2.3.2 Maximizing Expected Payoffs</h3>
+<p>For a finite number of actions, the decision-maker compares the expected payoff associated with each action.</p>
+<p>For continuous actions, expected payoff becomes an objective function that can be optimized mathematically.</p>
+<p><span class="math display">\[
+v(a)=E[u(X)\mid a].
+\]</span></p>
+<p>If <span class="math inline">\(v(a)\)</span> is differentiable, an interior optimum must satisfy</p>
+<p><span class="math display">\[
+\frac{dv(a)}{da}=0.
+\]</span></p>
+<p>The curvature of the objective function and the boundaries of the feasible set must also be examined.</p>
+</section>
+<section id="illustrative-investment-example" class="level3">
+<h3 class="anchored" data-anchor-id="illustrative-investment-example">Illustrative Investment Example</h3>
+<p>Consider a decision-maker choosing whether to construct a railway link.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Decision</th>
+<th style="text-align: right;">High demand</th>
+<th style="text-align: right;">Low demand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Build</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">-40</td>
+</tr>
+<tr class="even">
+<td>Do not build</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Let <span class="math inline">\(p\)</span> be the probability of high demand.</p>
+<p>Assuming the decision-maker maximizes expected monetary payoff,</p>
+<p><span class="math display">\[
+V_{\text{build}}
+=
+100p-40(1-p)
+=
+140p-40.
+\]</span></p>
+<p>The expected payoff of not building is</p>
+<p><span class="math display">\[
+V_{\text{not build}}=0.
+\]</span></p>
+<p>Construction is strictly preferred when</p>
+<p><span class="math display">\[
+140p-40&gt;0.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+p&gt;\frac{2}{7}\approx 0.286.
+\]</span></p>
+<p>The decision-maker is indifferent when <span class="math inline">\(p=2/7\)</span>.</p>
+<div style="margin:24px auto;max-width:620px;">
+<svg viewbox="0 0 560 330" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect x="60" y="30" width="125.71" height="230" fill="#d6a875" opacity="0.08"></rect>
+<rect x="185.71" y="30" width="314.29" height="230" fill="#96ded3" opacity="0.08"></rect>
+<line x1="60" y1="30" x2="60" y2="260" stroke="currentColor"></line>
+<line x1="60" y1="194.29" x2="500" y2="194.29" stroke="#7499ac" stroke-width="1.5"></line>
+<line x1="60" y1="260" x2="500" y2="260" stroke="currentColor"></line>
+<path d="M60 260 L500 30" stroke="#9ed9e8" stroke-width="3" fill="none"></path>
+<line x1="185.71" y1="194.29" x2="185.71" y2="260" stroke="#96ded3" stroke-dasharray="5 5"></line>
+<circle cx="185.71" cy="194.29" r="5" fill="#96ded3"></circle>
+<text x="105" y="65" font-size="13" fill="#d6a875" text-anchor="middle">Do not build</text>
+<text x="355" y="65" font-size="15" fill="#96ded3" text-anchor="middle">Build</text>
+<text x="49" y="35" fill="currentColor" font-size="12" text-anchor="end">100</text>
+<text x="49" y="198" fill="currentColor" font-size="12" text-anchor="end">0</text>
+<text x="49" y="264" fill="currentColor" font-size="12" text-anchor="end">-40</text>
+<text x="60" y="280" fill="currentColor" font-size="12" text-anchor="middle">0</text>
+<text x="185.71" y="280" fill="currentColor" font-size="12" text-anchor="middle">0.286</text>
+<text x="500" y="280" fill="currentColor" font-size="12" text-anchor="middle">1</text>
+<text x="280" y="310" fill="currentColor" font-size="14" text-anchor="middle">Probability of high demand (p)</text>
+<text x="10" y="17" fill="currentColor" font-size="13">Expected payoff</text>
+</svg>
+<p style="text-align:center;font-size:14px;opacity:0.8;">Figure 3. Hypothetical investment decision under uncertain demand.</p>
+</div>
+<p>This example demonstrates how expectations about future demand can affect an investment decision.</p>
+<p>The numerical values are hypothetical and are not empirical estimates or values taken from the textbook.</p>
+</section>
+</section>
+<section id="decisions-over-time" class="level2">
+<h2 class="anchored" data-anchor-id="decisions-over-time">2.4 Decisions over Time</h2>
+<p>Many decision problems involve several stages rather than a single choice.</p>
+<p>Earlier decisions may affect subsequent opportunities, while future decisions may depend on information that becomes available over time.</p>
+<p>This introduces a dynamic dimension to rational decision-making.</p>
+<section id="backward-induction" class="level3">
+<h3 class="anchored" data-anchor-id="backward-induction">2.4.1 Backward Induction</h3>
+<p>Backward induction is a method for solving sequential decision problems.</p>
+<p>Rather than starting from the first decision, the decision-maker begins by examining the final decision stage.</p>
+<p>The optimal continuation decisions are determined first. Their values are then used to evaluate earlier choices.</p>
+<div style="margin:24px auto;max-width:650px;">
+<svg viewbox="0 0 600 255" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="bi-arrow" markerwidth="8" markerheight="8" refx="7" refy="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#7499ac"></path>
+</marker>
+</defs>
+<rect x="10" y="35" width="175" height="75" rx="7" fill="#365e70" stroke="#7499ac"></rect>
+<rect x="212" y="35" width="175" height="75" rx="7" fill="#365e70" stroke="#7499ac"></rect>
+<rect x="414" y="35" width="175" height="75" rx="7" fill="#365e70" stroke="#7499ac"></rect>
+<text x="97" y="65" font-size="16" fill="white" text-anchor="middle">Stage 1</text>
+<text x="97" y="87" font-size="13" fill="#b8d5df" text-anchor="middle">Initial decision</text>
+<text x="299" y="65" font-size="16" fill="white" text-anchor="middle">Stage 2</text>
+<text x="299" y="87" font-size="13" fill="#b8d5df" text-anchor="middle">New information</text>
+<text x="501" y="65" font-size="16" fill="white" text-anchor="middle">Stage 3</text>
+<text x="501" y="87" font-size="13" fill="#b8d5df" text-anchor="middle">Final decision</text>
+<path d="M190 72 L207 72" stroke="#7499ac" stroke-width="2" marker-end="url(#bi-arrow)"></path>
+<path d="M392 72 L409 72" stroke="#7499ac" stroke-width="2" marker-end="url(#bi-arrow)"></path>
+<path d="M501 135 L501 175 L97 175 L97 115" fill="none" stroke="#96ded3" stroke-width="2" marker-end="url(#bi-arrow)"></path>
+<text x="300" y="205" font-size="16" fill="currentColor" text-anchor="middle">Solve backward from the final stage</text>
+<text x="300" y="227" font-size="13" fill="currentColor" text-anchor="middle">Anticipate optimal future decisions</text>
+</svg>
+<p style="text-align:center;font-size:14px;opacity:0.8;">Figure 4. The logic of backward induction.</p>
+</div>
+<p>In the textbook’s research and development example, the decision-maker first decides whether to undertake a project. After learning whether the project succeeds, the decision-maker may choose whether to launch a marketing campaign.</p>
+<p>To evaluate the original investment decision, the decision-maker must anticipate the optimal marketing decision under each possible outcome.</p>
+<p>The general procedure is:</p>
+<ol type="1">
+<li>Identify the final decision nodes.</li>
+<li>Determine the optimal action at each final decision node.</li>
+<li>Replace those nodes with their optimal continuation values.</li>
+<li>Move backward to the earlier decision nodes.</li>
+<li>Determine the optimal initial action.</li>
+</ol>
+<p>The method is also associated with dynamic programming.</p>
+</section>
+<section id="discounting-future-payoffs" class="level3">
+<h3 class="anchored" data-anchor-id="discounting-future-payoffs">2.4.2 Discounting Future Payoffs</h3>
+<p>A payoff received today is often valued differently from the same payoff received in the future.</p>
+<p>The discount factor represents how future payoffs are evaluated relative to present payoffs.</p>
+<p>If the interest rate per period is <span class="math inline">\(r\)</span>, the discount factor is</p>
+<p><span class="math display">\[
+\delta=\frac{1}{1+r}.
+\]</span></p>
+<p>A monetary payoff <span class="math inline">\(x\)</span> received after <span class="math inline">\(t\)</span> periods has present value</p>
+<p><span class="math display">\[
+PV=\delta^t x
+=
+\frac{x}{(1+r)^t}.
+\]</span></p>
+<p>More generally, if the first-period payoff is received immediately, a stream of future utilities can be evaluated as</p>
+<p><span class="math display">\[
+V=
+\sum_{t=1}^{T}
+\delta^{t-1}u(x_t).
+\]</span></p>
+<p>Discounting may reflect the opportunity cost of current resources, time preferences, or uncertainty about receiving future payoffs.</p>
+<div style="margin:24px auto;max-width:620px;">
+<svg viewbox="0 0 560 300" width="100%" xmlns="http://www.w3.org/2000/svg">
+<line x1="60" y1="245" x2="510" y2="245" stroke="currentColor"></line>
+<line x1="60" y1="245" x2="60" y2="25" stroke="currentColor"></line>
+<line x1="60" y1="25" x2="510" y2="25" stroke="#628391" stroke-dasharray="4 5"></line>
+<polyline points="60,25 150,45.46 240,64.01 330,80.84 420,96.11 510,109.95" stroke="#9ed9e8" stroke-width="3" fill="none"></polyline>
+<g fill="#96ded3">
+<circle cx="60" cy="25" r="4"></circle>
+<circle cx="150" cy="45.46" r="4"></circle>
+<circle cx="240" cy="64.01" r="4"></circle>
+<circle cx="330" cy="80.84" r="4"></circle>
+<circle cx="420" cy="96.11" r="4"></circle>
+<circle cx="510" cy="109.95" r="4"></circle>
+</g>
+<text x="49" y="29" fill="currentColor" text-anchor="end" font-size="12">100</text>
+<text x="49" y="139" fill="currentColor" text-anchor="end" font-size="12">50</text>
+<text x="49" y="249" fill="currentColor" text-anchor="end" font-size="12">0</text>
+<text x="60" y="264" fill="currentColor" text-anchor="middle" font-size="12">0</text>
+<text x="150" y="264" fill="currentColor" text-anchor="middle" font-size="12">1</text>
+<text x="240" y="264" fill="currentColor" text-anchor="middle" font-size="12">2</text>
+<text x="330" y="264" fill="currentColor" text-anchor="middle" font-size="12">3</text>
+<text x="420" y="264" fill="currentColor" text-anchor="middle" font-size="12">4</text>
+<text x="510" y="264" fill="currentColor" text-anchor="middle" font-size="12">5</text>
+<text x="290" y="291" fill="currentColor" font-size="14" text-anchor="middle">Years until payment</text>
+<text x="10" y="16" fill="currentColor" font-size="13">Present value</text>
+<text x="400" y="135" fill="#9ed9e8" font-size="14">61.4</text>
+</svg>
+<p style="text-align:center;font-size:14px;opacity:0.8;">Figure 5. Present value of a future payment of 100 at an annual discount rate of 10%.</p>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Years until payment</th>
+<th style="text-align: right;">Present value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">90.91</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">82.64</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">75.13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">68.30</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">62.09</td>
+</tr>
+</tbody>
+</table>
+<p>Future benefits receive less weight as the discount rate increases or the waiting period becomes longer.</p>
+<p>For long-term infrastructure investments, this can substantially influence how decision-makers evaluate project benefits.</p>
+</section>
+</section>
+<section id="an-application-consumption-over-time" class="level2">
+<h2 class="anchored" data-anchor-id="an-application-consumption-over-time">2.5 An Application: Consumption over Time</h2>
+<p>The framework of decision-making over time can be applied to the allocation of a limited resource across different periods.</p>
+<p>Suppose a decision-maker has a total resource <span class="math inline">\(K\)</span> available for consumption in two periods.</p>
+<p>Let <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> denote consumption in periods 1 and 2, respectively.</p>
+<p>The resource constraint is</p>
+<p><span class="math display">\[
+x_1+x_2=K.
+\]</span></p>
+<p>The objective is to maximize discounted utility:</p>
+<p><span class="math display">\[
+\max_{x_1,x_2}
+\left[
+u(x_1)+\delta u(x_2)
+\right].
+\]</span></p>
+<p>Substituting <span class="math inline">\(x_2=K-x_1\)</span> gives</p>
+<p><span class="math display">\[
+\max_{x_1}
+\left[
+u(x_1)+\delta u(K-x_1)
+\right].
+\]</span></p>
+<p>For an interior optimum, the first-order condition becomes</p>
+<p><span class="math display">\[
+u'(x_1)=\delta u'(x_2).
+\]</span></p>
+<p>The optimal allocation equates the marginal utility of present consumption with the discounted marginal utility of future consumption.</p>
+<p>For logarithmic utility,</p>
+<p><span class="math display">\[
+u(x)=\ln(x),
+\]</span></p>
+<p>the optimal allocation is</p>
+<p><span class="math display">\[
+x_1^*=\frac{K}{1+\delta},
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+x_2^*=\frac{\delta K}{1+\delta}.
+\]</span></p>
+<p>When <span class="math inline">\(\delta=1\)</span>, consumption is allocated equally between the two periods.</p>
+<p>As the discount factor decreases, present consumption increases relative to future consumption.</p>
+<p>This example illustrates the fundamental trade-off between using resources today and preserving them for the future.</p>
+</section>
+<section id="theory-versus-practice" class="level2">
+<h2 class="anchored" data-anchor-id="theory-versus-practice">2.6 Theory versus Practice</h2>
+<p>The rational choice framework provides a systematic way to analyze decision-making.</p>
+<p>However, actual human behavior does not always follow the predictions of the theoretical model.</p>
+<p>The chapter discusses framing effects, drawing on the work of Tversky and Kahneman.</p>
+<p>A framing effect occurs when individuals make different choices depending on how an otherwise equivalent decision problem is presented.</p>
+<p>For example, people may respond differently to a decision described in terms of gains rather than losses, even when the underlying outcomes and probabilities are identical.</p>
+<p>Such preference reversals challenge the assumption that individuals evaluate equivalent decision problems consistently.</p>
+<p>Rational choice and expected utility should therefore be understood as useful analytical benchmarks rather than perfect descriptions of human behavior.</p>
+</section>
+<section id="key-takeaways" class="level2">
+<h2 class="anchored" data-anchor-id="key-takeaways">Key Takeaways</h2>
+<ul>
+<li>Under uncertainty, an action generates a probability distribution over possible outcomes rather than a guaranteed outcome.</li>
+<li>Nature represents random events within the decision-making framework.</li>
+<li>Simple and compound lotteries provide mathematical representations of uncertain consequences.</li>
+<li>Expected utility allows a decision-maker to compare alternative probability distributions.</li>
+<li>Expected monetary returns and expected utility are not necessarily equivalent.</li>
+<li>Risk attitudes depend on the curvature of the utility function.</li>
+<li>Rational decision-making under uncertainty involves maximizing expected payoff.</li>
+<li>Backward induction solves sequential decision problems by anticipating optimal future choices.</li>
+<li>Discounting determines how future payoffs are evaluated relative to current payoffs.</li>
+<li>Framing effects demonstrate that actual behavior may depart from rational choice assumptions.</li>
+</ul>
+</section>
+<section id="relevance-to-transportation-planning" class="level2">
+<h2 class="anchored" data-anchor-id="relevance-to-transportation-planning">Relevance to Transportation Planning</h2>
+<p>The concepts introduced in this chapter provide a theoretical foundation for examining infrastructure investment under uncertainty.</p>
+<p>In particular, three elements are relevant:</p>
+<p><strong>Expectations</strong></p>
+<p>Investment decisions may depend on a decision-maker’s expectations regarding future population growth, travel demand, and economic development.</p>
+<p><strong>Investment Timing</strong></p>
+<p>A decision-maker may choose between investing immediately and postponing investment until additional information becomes available.</p>
+<p><strong>Future Benefits and Costs</strong></p>
+<p>Transportation infrastructure produces benefits and costs over long periods. Discounting provides a framework for evaluating these consequences consistently.</p>
+<p>The chapter helps establish the foundations for modeling investment decisions. However, it does not itself provide an identification strategy for separating the effects of existing settlement conditions from expectations of future growth.</p>
+<p>These connections are illustrative applications to transportation planning, rather than conclusions presented in the textbook.</p>
+</section>
+<section id="reference" class="level2">
+<h2 class="anchored" data-anchor-id="reference">Reference</h2>
+<p>Tadelis, S. (2013). <em>Game Theory: An Introduction</em>. Princeton University Press. Chapter 2, Introducing Uncertainty and Time.</p>
+<hr>
+<p><a href="../tadelis/chapter-01.html">Previous Chapter — Chapter 1</a></p>
+<p><a href="../tadelis/index.html">Back to Chapter Notes</a></p>
+<p><a href="../tadelis/chapter-05.html">Next Selected Chapter — Chapter 5</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

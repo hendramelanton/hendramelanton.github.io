@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>About – Research Progress</title>
+<title>Research Progress</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -36,6 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-listing/list.min.js"></script>
+<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -76,13 +78,66 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script>
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-latest-updates .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-file-modified','listing-title',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      page: 25,
+    pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
+      searchColumns: ["listing-date","listing-title","listing-author","listing-subtitle","listing-image","listing-description"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-latest-updates'] = new List('listing-latest-updates', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  </script>
 <meta name="robots" content="noindex, nofollow">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed fullcontent quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -253,110 +308,481 @@ ul.task-list li input[type="checkbox"] {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
-      <div class="navbar-container container-fluid">
-      <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Research Progress</span>
-    </a>
-  </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-  <span class="navbar-toggler-icon"></span>
-</button>
-          <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-home" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Home</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-home">    
-        <li>
-    <a class="dropdown-item" href="./index.html">
- <span class="dropdown-text">Profile</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./thesis.html">
- <span class="dropdown-text">Master’s Thesis</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link" href="./weekly.html"> 
-<span class="menu-text">Weekly Reports</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./literature.html"> 
-<span class="menu-text">Literature Review</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./learning.html"> 
-<span class="menu-text">Learning Notes</span></a>
-  </li>  
-</ul>
-          </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools">
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
-</div>
-            <div id="quarto-search" class="" title="Search"></div>
-      </div> <!-- /container-fluid -->
-    </nav>
-</header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
-
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">About</h1>
-</div>
+<main class="content column-page" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
-<div class="quarto-title-meta">
 
-    
-  
-    
+
+<style>
+body:has(.research-home) {
+  background: #101820;
+  color: #E6EDEE;
+}
+
+.research-home {
+  max-width: 1100px;
+  margin: 25px auto;
+  padding: 20px;
+  font-family: system-ui, sans-serif;
+  color: #E6EDEE;
+  animation: home-appear 1s ease-out;
+}
+
+@keyframes home-appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 65px 0;
+  min-height: 260px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-label {
+  color: #88B8B4;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.hero-name {
+  font-size: clamp(36px, 6vw, 60px);
+  font-weight: 650;
+  color: #E6EDEE;
+  margin: 18px 0;
+  letter-spacing: -1px;
+}
+
+.hero-affiliation {
+  color: #A7B9C2;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.home-network {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 65%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.network-flow {
+  stroke-dasharray: 7 24;
+  animation: network-move 10s linear infinite;
+}
+
+@keyframes network-move {
+  to { stroke-dashoffset: -310; }
+}
+
+.network-node {
+  animation: node-pulse 4s ease-in-out infinite;
+}
+
+@keyframes node-pulse {
+  50% { opacity: 0.3; }
+}
+
+.home-heading {
+  color: #88B8B4;
+  font-size: 14px;
+  letter-spacing: 2.5px;
+  padding-top: 25px;
+  margin: 30px 0 20px;
+  border-top: 1px solid #34454F;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.home-card {
+  display: block;
+  padding: 28px;
+  border: 1px solid #344B55;
+  border-radius: 12px;
+  background: #17252E;
+  text-decoration: none !important;
+  color: #E6EDEE !important;
+  transition: transform .3s ease,
+              box-shadow .3s ease,
+              border-color .3s ease;
+}
+
+.home-card:hover,
+.home-card:focus-visible {
+  transform: translateY(-5px);
+  border-color: #88B8B4;
+  box-shadow: 0 0 25px #88B8B430;
+}
+
+.home-card svg {
+  width: 30px;
+  height: 30px;
+  stroke: #88B8B4;
+  fill: none;
+  stroke-width: 1.5;
+  margin-bottom: 15px;
+}
+
+.home-card-title {
+  font-size: 21px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.home-card-description {
+  font-size: 15px;
+  color: #94AAB4;
+}
+
+.home-update {
+  display: block;
+  border-left: 3px solid #88B8B4;
+  padding: 12px 20px;
+  margin: 15px 0;
+  text-decoration: none !important;
+  color: #E6EDEE !important;
+  transition: background .3s ease;
+}
+
+.home-update:hover {
+  background: #17252E;
+}
+
+.update-date {
+  color: #D4B483;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 7px;
+}
+
+.home-info {
+  color: #A7B9C2;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.home-info a {
+  color: #88B8B4;
+}
+
+@media (max-width: 600px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .research-home {
+    padding: 12px;
+  }
+
+  .home-network {
+    width: 100%;
+    opacity: .4;
+  }
+
+  .hero-affiliation {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .research-home,
+  .research-home * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* HOME DESIGN REFINEMENT */
+
+body:has(.research-home) .quarto-color-scheme-toggle {
+  display: none !important;
+}
+
+.research-home {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 20px;
+}
+
+.home-hero {
+  padding: 25px 0;
+  min-height: 180px;
+}
+
+.hero-label {
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.hero-name {
+  font-size: clamp(30px, 5vw, 40px);
+  margin: 10px 0;
+  line-height: 1.3;
+}
+
+.hero-affiliation {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.home-network {
+  width: 48%;
+  opacity: 0.85;
+}
+
+.home-heading {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 1.8px;
+  margin: 18px 0 14px;
+  padding-top: 16px;
+}
+
+.home-grid {
+  gap: 14px;
+}
+
+.home-card {
+  padding: 16px 22px;
+  border-radius: 10px;
+}
+
+.home-card svg {
+  width: 26px;
+  height: 26px;
+  margin-bottom: 8px;
+}
+
+.home-card-title {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+.home-card-description {
+  font-size: 17px;
+}
+
+.home-update {
+  padding: 8px 16px;
+  margin: 8px 0;
+  font-size: 18px;
+}
+
+.update-date {
+  font-size: 13px;
+}
+
+.home-info {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.home-info ul {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+  .hero-affiliation {
+    font-size: 16px;
+  }
+
+  .home-network {
+    width: 100%;
+    opacity: 0.3;
+  }
+
+  .home-card {
+    padding: 16px;
+  }
+}
+</style>
+
+<div class="research-home">
+
+  <div class="home-hero">
+
+    <svg class="home-network" viewbox="0 0 500 300" preserveaspectratio="xMidYMid slice" aria-hidden="true">
+
+      <g stroke="#38585E" fill="none" opacity=".55">
+
+        <path d="M0 220 L100 160 200 230 290 130 400 160 500 50"></path>
+        <path d="M25 300 L100 160 175 65 290 130 350 0"></path>
+        <path d="M110 300 L200 230 330 280 400 160 460 300"></path>
+        <path d="M175 65 L100 0"></path>
+        <path d="M290 130 L265 0"></path>
+        <path d="M400 160 L500 220"></path>
+        <path d="M50 0 Q150 240 420 0"></path>
+        <path d="M90 0 Q190 260 460 0"></path>
+        <path d="M130 0 Q230 280 500 0"></path>
+        <path d="M0 80 Q250 280 500 120"></path>
+        <path d="M0 110 Q250 310 500 150"></path>
+
+      </g>
+
+      <path d="M25 300 L100 160 175 65 290 130 400 160 500 50" fill="none" stroke="#568D8C" stroke-width="1.5"></path>
+
+      <path class="network-flow" d="M25 300 L100 160 175 65 290 130 400 160 500 50" fill="none" stroke="#B2E4D8" stroke-width="2"></path>
+
+      <g fill="#A8D7C9">
+        <circle class="network-node" cx="100" cy="160" r="4"></circle>
+        <circle class="network-node" cx="175" cy="65" r="4" style="animation-delay:1s"></circle>
+        <circle class="network-node" cx="290" cy="130" r="4" style="animation-delay:2s"></circle>
+        <circle class="network-node" cx="400" cy="160" r="4" style="animation-delay:3s"></circle>
+      </g>
+
+    </svg>
+
+    <div class="hero-content">
+
+      <div class="hero-label">PERSONAL RESEARCH SPACE</div>
+
+      <div class="hero-name">Hendra Melanton</div>
+
+      <div class="hero-affiliation">
+        Doctoral Student · Urban &amp; Transportation Planning
+        <br>
+        Hiroshima University
+      </div>
+
+    </div>
+
   </div>
-  
 
+  <div class="home-heading">RESEARCH &amp; LEARNING</div>
 
-</header>
+  <div class="home-grid">
 
+    <a class="home-card" href="weekly.html">
 
-<div class="about-profile">
-  <div class="profile-name">Hendra Melanton</div>
-  <div>Doctoral Student in Urban Planning and Transportation</div>
-  <div>Hiroshima University</div>
+      <svg viewbox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+        <path d="M7 2v6 M17 2v6 M3 11h18 M7 15h3 M14 15h3"></path>
+      </svg>
+
+      <div class="home-card-title">Weekly Reports</div>
+      <div class="home-card-description">Research progress &amp; reflections</div>
+
+    </a>
+
+    <a class="home-card" href="literature.html">
+
+      <svg viewbox="0 0 24 24">
+        <path d="M3 3h4v18H3z M10 3h4v18h-4z M17 4l4-1 3 17-4 1z"></path>
+      </svg>
+
+      <div class="home-card-title">Literature Review</div>
+      <div class="home-card-description">Exploring existing knowledge</div>
+
+    </a>
+
+    <a class="home-card" href="learning.html">
+
+      <svg viewbox="0 0 24 24">
+        <rect x="5" y="3" width="15" height="18" rx="2"></rect>
+        <path d="M3 7h4 M3 12h4 M3 17h4 M10 8h6 M10 12h6"></path>
+      </svg>
+
+      <div class="home-card-title">Learning Notes</div>
+      <div class="home-card-description">Ideas, theories &amp; methods</div>
+
+    </a>
+
+    <a class="home-card" href="thesis.html">
+
+      <svg viewbox="0 0 24 24">
+        <path d="M2 8l10-5 10 5-10 5z M6 10v7q6 5 12 0v-7 M22 8v9"></path>
+      </svg>
+
+      <div class="home-card-title">Master's Thesis</div>
+      <div class="home-card-description">Railways &amp; land prices</div>
+
+    </a>
+
+  </div>
+
+  <div class="home-heading">LATEST UPDATES</div>
+
+  <a class="home-update" href="weekly.html">
+    <div class="update-date">25 NOVEMBER 2026</div>
+    Structural Modeling of Historical Transportation Network Decisions
+  </a>
+
+  <div class="home-heading">ABOUT</div>
+
+  <div class="home-info">
+
+    This website is an ongoing record of my research ideas,
+    discussions, learning, and weekly progress.
+    The materials presented here are a work in progress
+    and may evolve over time.
+
+  </div>
+
+  <div class="home-heading">RESEARCH INTERESTS</div>
+
+  <div class="home-info">
+    <ul>
+      <li>Transportation network development</li>
+      <li>Infrastructure investment decisions</li>
+      <li>Residential location choice</li>
+      <li>Transportation and land use interactions</li>
+    </ul>
+  </div>
+
+  <div class="home-heading">CONTACT</div>
+
+  <div class="home-info">
+    <a href="mailto:d266975@hiroshima-u.ac.jp">
+      d266975@hiroshima-u.ac.jp
+    </a>
+    <br>
+    <a href="mailto:hendramelanton@gmail.com">
+      hendramelanton@gmail.com
+    </a>
+  </div>
+
 </div>
-<hr>
-<p>This website is an ongoing record of my research ideas, discussions, learning, and weekly progress. The materials presented here are a work in progress and may evolve over time.</p>
-<section id="research-interests" class="level2">
-<h2 class="anchored" data-anchor-id="research-interests">Research Interests</h2>
-<ul>
-<li>Transportation network development</li>
-<li>Infrastructure investment decisions</li>
-<li>Residential location choice</li>
-<li>Transportation and land use interactions</li>
-</ul>
-</section>
-<section id="contact" class="level2">
-<h2 class="anchored" data-anchor-id="contact">Contact</h2>
-<ul>
-<li><a href="mailto:d266975@hiroshima-u.ac.jp">d266975@hiroshima-u.ac.jp</a></li>
-<li><a href="mailto:hendramelanton@gmail.com">hendramelanton@gmail.com</a></li>
-</ul>
 
 
-</section>
 
-</main> <!-- /main -->
+
+<div class="quarto-listing quarto-listing-container-default" id="listing-latest-updates">
+<div class="list quarto-listing-default">
+<div class="quarto-post image-right" data-index="0" data-listing-file-modified-sort="1796135271745" data-listing-reading-time-sort="30" data-listing-word-count-sort="5916">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./handbook/Chapter-13.html" class="no-external-icon">Chapter 13 — Population Games and Deterministic Evolutionary Dynamics</a>
+</h3>
+</div>
+<div class="metadata">
+<a href="./handbook/Chapter-13.html" class="no-external-icon">
+<div class="metadata-value listing-file-modified">
+1 December 2026
+</div>
+</a>
+</div>
+</div>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
