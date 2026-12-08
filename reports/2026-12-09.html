@@ -1,229 +1,14 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
-<head>
-  <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Exploring Simulation-Based Inference for Structural Identification</title>
-  <style>
-    html {
-      color: #1a1a1a;
-      background-color: #fdfdfd;
-    }
-    body {
-      margin: 0 auto;
-      max-width: 36em;
-      padding-left: 50px;
-      padding-right: 50px;
-      padding-top: 50px;
-      padding-bottom: 50px;
-      hyphens: auto;
-      overflow-wrap: break-word;
-      text-rendering: optimizeLegibility;
-      font-kerning: normal;
-    }
-    @media (max-width: 600px) {
-      body {
-        font-size: 0.9em;
-        padding: 12px;
-      }
-      h1 {
-        font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
-    p {
-      margin: 1em 0;
-    }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
-    }
-    img {
-      max-width: 100%;
-    }
-    svg {
-      height: auto;
-      max-width: 100%;
-    }
-    h1, h2, h3, h4, h5, h6 {
-      margin-top: 1.4em;
-    }
-    h5, h6 {
-      font-size: 1em;
-      font-style: italic;
-    }
-    h6 {
-      font-weight: normal;
-    }
-    ol, ul {
-      padding-left: 1.7em;
-      margin-top: 1em;
-    }
-    li > ol, li > ul {
-      margin-top: 0;
-    }
-    blockquote {
-      margin: 1em 0 1em 1.7em;
-      padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
-      color: #606060;
-    }
-    code {
-      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
-      font-size: 85%;
-      margin: 0;
-      hyphens: manual;
-    }
-    pre {
-      margin: 1em 0;
-      overflow: auto;
-    }
-    pre code {
-      padding: 0;
-      overflow: visible;
-      overflow-wrap: normal;
-    }
-    .sourceCode {
-     background-color: transparent;
-     overflow: visible;
-    }
-    hr {
-      background-color: #1a1a1a;
-      border: none;
-      height: 1px;
-      margin: 1em 0;
-    }
-    table {
-      margin: 1em 0;
-      border-collapse: collapse;
-      width: 100%;
-      overflow-x: auto;
-      display: block;
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-    table caption {
-      margin-bottom: 0.75em;
-    }
-    tbody {
-      margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
-    }
-    th {
-      border-top: 1px solid #1a1a1a;
-      padding: 0.25em 0.5em 0.25em 0.5em;
-    }
-    td {
-      padding: 0.125em 0.5em 0.25em 0.5em;
-    }
-    header {
-      margin-bottom: 4em;
-      text-align: center;
-    }
-    #TOC li {
-      list-style: none;
-    }
-    #TOC ul {
-      padding-left: 1.3em;
-    }
-    #TOC > ul {
-      padding-left: 0;
-    }
-    #TOC a:not(:hover) {
-      text-decoration: none;
-    }
-    code{white-space: pre-wrap;}
-    span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
-    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    /* The extra [class] is a hack that increases specificity enough to
-       override a similar rule in reveal.js */
-    ul.task-list[class]{list-style: none;}
-    ul.task-list li input[type="checkbox"] {
-      font-size: inherit;
-      width: 0.8em;
-      margin: 0 0.8em 0.2em -1.6em;
-      vertical-align: middle;
-    }
-  </style>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-  :root{color-scheme:light} body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; color:#263342; background:#fff; margin:0; line-height:1.7} main{max-width:860px; padding:42px 26px 70px; margin:auto} h1{font-size:2rem;line-height:1.25;color:#172b47}h2{font-size:1.5rem;border-bottom:1px solid #e5e7eb;padding-bottom:8px;margin-top:2.1em} h3{font-size:1.18rem;margin-top:1.7em}a{color:#1763a6}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:20px 0}th,td{padding:10px 14px;border:1px solid #d9e0e7;text-align:left;vertical-align:top}th{background:#f3f6f9}blockquote{border-left:3px solid #cad8e8;padding-left:16px}#TOC{background:#f6f8fb;padding:12px 22px;border-radius:8px;margin:22px 0}#TOC ul{padding-left:20px} .subtitle{color:#617084} @media(max-width:600px){main{padding:24px 17px}h1{font-size:1.65rem}}
-  </style>
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-  <script src="/usr/share/javascript/mathjax/MathJax.js"
-  type="text/javascript"></script>
-</head>
-<body>
-<main>
-<header id="title-block-header">
-<h1 class="title">Exploring Simulation-Based Inference for Structural
-Identification</h1>
-</header>
-<nav id="TOC" role="doc-toc">
-<ul>
-<li><a
-href="#exploring-simulation-based-inference-for-structural-identification"
-id="toc-exploring-simulation-based-inference-for-structural-identification">Exploring
-Simulation-Based Inference for Structural Identification</a>
-<ul>
-<li><a href="#research-focus-and-follow-up"
-id="toc-research-focus-and-follow-up">1. Research Focus and
-Follow-up</a></li>
-<li><a href="#understanding-simulation-based-inference"
-id="toc-understanding-simulation-based-inference">2. Understanding
-Simulation-Based Inference</a>
-<ul>
-<li><a href="#what-is-simulation-based-inference"
-id="toc-what-is-simulation-based-inference">2.1. What Is
-Simulation-Based Inference?</a></li>
-<li><a href="#main-approaches-discussed-in-the-literature"
-id="toc-main-approaches-discussed-in-the-literature">2.2. Main
-Approaches Discussed in the Literature</a></li>
-<li><a href="#possible-application-to-my-research"
-id="toc-possible-application-to-my-research">2.3. Possible Application
-to My Research</a></li>
-<li><a href="#limitations-and-the-identification-problem"
-id="toc-limitations-and-the-identification-problem">2.4. Limitations and
-the Identification Problem</a></li>
-<li><a href="#main-takeaway" id="toc-main-takeaway">2.5. Main
-Takeaway</a></li>
-</ul></li>
-<li><a href="#revisiting-the-identification-scenarios"
-id="toc-revisiting-the-identification-scenarios">3. Revisiting the
-Identification Scenarios</a></li>
-<li><a href="#current-challenges" id="toc-current-challenges">4. Current
-Challenges</a></li>
-<li><a href="#next-steps" id="toc-next-steps">5. Next Steps</a></li>
-<li><a href="#references" id="toc-references">6. References</a></li>
-</ul></li>
-</ul>
-</nav>
-<h1
-id="exploring-simulation-based-inference-for-structural-identification">Exploring
-Simulation-Based Inference for Structural Identification</h1>
-<p><strong>Research Progress — 9 December 2026</strong></p>
-<h2 id="research-focus-and-follow-up">1. Research Focus and
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exploring Simulation-Based Inference for Structural Identification – Research Progress</title><style>
+:root{--bg:#223d48;--text:#e4edf0;--muted:#c6d7dc;--accent:#44c6a5;--line:#5b747e;--nav:#355e6b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0;font-size:16px;line-height:1.72}
+a{color:#81d6cc;text-decoration:none}a:hover{text-decoration:underline}header.site-header{height:75px;background:var(--nav);display:flex;align-items:center;padding:0 28px;gap:32px;position:sticky;top:0;z-index:5}header.site-header .brand{color:#f0f6f7;font-size:17px;font-weight:700;white-space:nowrap}header.site-header .links{display:flex;gap:24px;align-items:center;flex-wrap:wrap}header.site-header .links a{color:#eef3f4;font-size:15px}header.site-header .links a.active{color:#6de5c7}
+main.page{max-width:1010px;margin:56px auto 100px;display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:28px;padding:0 20px}article{min-width:0}article h1{font-size:30px;line-height:1.32;color:#edf4f6;margin:0 0 6px;letter-spacing:-.4px}article .subtitle{font-size:18px;color:#bdced4;margin:0 0 48px}article h2{font-size:23px;line-height:1.35;margin:38px 0 20px;padding:0 0 11px;border-bottom:1px solid var(--line)}article h3{font-size:18px;margin:30px 0 13px;color:#f0f5f5}article p{margin:0 0 18px}article ul,article ol{margin:0 0 22px;padding-left:26px}article li{margin:6px 0}article strong{color:#f0f6f6}article hr{border:0;border-top:1px solid var(--line);margin:35px 0}article table{border-collapse:collapse;margin:20px 0 28px;width:100%;font-size:14px}article th,article td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}article thead{border-bottom:2px solid #8da6ae}article th{color:#ecf5f7}article blockquote{border-left:3px solid var(--accent);padding-left:20px;color:var(--muted)}article .math.display{overflow-x:auto;padding:14px 0}
+#TOC{position:sticky;top:100px;align-self:start;max-height:calc(100vh - 115px);overflow-y:auto;border-left:1px solid var(--line);padding-left:10px}#TOC h2{font-size:13px;color:#edf4f6;margin:0 0 8px;border:0;padding:0}#TOC ul{padding:0;margin:0;list-style:none}#TOC li{margin:0 0 6px;line-height:1.25}#TOC li a{color:#d7e6e9;font-size:13px;display:block}#TOC li.h3{padding-left:10px}#TOC li.h3 a{font-size:12px;color:#bed3d8}#TOC a:hover,#TOC a:focus{color:var(--accent)}
+@media(max-width:750px){header.site-header{height:auto;min-height:64px;padding:12px 16px;gap:12px;flex-wrap:wrap}header.site-header .links{gap:12px}main.page{display:block;margin:34px auto 70px;padding:0 20px}#TOC{display:none}article h1{font-size:27px}article h2{font-size:21px}article table{display:block;overflow-x:auto}}
+</style><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body><header class="site-header"><a class="brand" href="../index.html">Research Progress</a><nav class="links" aria-label="Main navigation"><a href="../index.html">Home</a><a class="active" href="../weekly.html">Weekly Reports</a><a href="../literature.html">Literature Review</a><a href="../learning.html">Learning Notes</a></nav></header>
+<main class="page"><article><h1>Exploring Simulation-Based Inference for Structural Identification</h1><p class="subtitle">Research Progress — 9 December 2026</p><h2 id="research-focus-and-follow-up">1. Research Focus and
 Follow-up</h2>
 <p>My research continues to examine how existing settlement patterns and
 expectations of future population growth affect transportation network
@@ -266,8 +51,8 @@ newer developments.</p>
 <p>Three important approaches are:</p>
 <table>
 <colgroup>
-<col style="width: 24%" />
-<col style="width: 76%" />
+<col style="width: 24%"/>
+<col style="width: 76%"/>
 </colgroup>
 <thead>
 <tr class="header">
@@ -316,20 +101,13 @@ growth</li>
 <li><span class="math inline">\(C\)</span>: construction costs</li>
 <li><span class="math inline">\(N\)</span>: existing network
 conditions</li>
-<li><span class="math inline">\(b_P\)</span>, <span
-class="math inline">\(b_E\)</span>, <span
-class="math inline">\(b_C\)</span>, <span
-class="math inline">\(b_N\)</span>: parameters showing the influence of
+<li><span class="math inline">\(b_P\)</span>, <span class="math inline">\(b_E\)</span>, <span class="math inline">\(b_C\)</span>, <span class="math inline">\(b_N\)</span>: parameters showing the influence of
 these factors</li>
 </ul>
-<p>My main interest is to estimate <span
-class="math inline">\(b_P\)</span> and <span
-class="math inline">\(b_E\)</span> separately.</p>
+<p>My main interest is to estimate <span class="math inline">\(b_P\)</span> and <span class="math inline">\(b_E\)</span> separately.</p>
 <p>A possible SBI process could follow four steps:</p>
 <ol type="1">
-<li>Choose different combinations of <span
-class="math inline">\(b_P\)</span> and <span
-class="math inline">\(b_E\)</span>.</li>
+<li>Choose different combinations of <span class="math inline">\(b_P\)</span> and <span class="math inline">\(b_E\)</span>.</li>
 <li>Simulate transportation infrastructure construction decisions using
 each combination.</li>
 <li>Compare the simulated construction patterns with the observed
@@ -347,9 +125,7 @@ be developed.</p>
 the Identification Problem</h3>
 <p>One important limitation is that SBI does not automatically solve the
 identification problem.</p>
-<p>For example, two different combinations of <span
-class="math inline">\(b_P\)</span> and <span
-class="math inline">\(b_E\)</span> may produce similar construction
+<p>For example, two different combinations of <span class="math inline">\(b_P\)</span> and <span class="math inline">\(b_E\)</span> may produce similar construction
 patterns.</p>
 <p>Even if the simulated results are very close to the observed
 historical data, it may still be difficult to know which parameter
@@ -381,9 +157,9 @@ Identification Scenarios</h2>
 starting point.</p>
 <table>
 <colgroup>
-<col style="width: 9%" />
-<col style="width: 32%" />
-<col style="width: 58%" />
+<col style="width: 9%"/>
+<col style="width: 32%"/>
+<col style="width: 58%"/>
 </colgroup>
 <thead>
 <tr class="header">
@@ -478,18 +254,21 @@ have not yet been carried out.</p>
 <h2 id="references">6. References</h2>
 <p>Cranmer, K., Brehmer, J., &amp; Louppe, G. (2020). The frontier of
 simulation-based inference. <em>Proceedings of the National Academy of
-Sciences, 117</em>(48), 30055–30062. <a
-href="https://doi.org/10.1073/pnas.1912789117">https://doi.org/10.1073/pnas.1912789117</a></p>
+Sciences, 117</em>(48), 30055–30062. <a href="https://doi.org/10.1073/pnas.1912789117">https://doi.org/10.1073/pnas.1912789117</a></p>
 <p>An, Y., Hu, Y., &amp; Xiao, R. (2021). Dynamic decisions under
 subjective expectations: A structural analysis. <em>Journal of
 Econometrics, 222</em>(1), 645–675.</p>
 <p>Cunningham, S. (2021). <em>Causal Inference: The Mixtape</em>. Yale
 University Press.</p>
-<hr />
-<p><strong>Previous report:</strong> <a
-href="https://hendramelanton.github.io/reports/2026-12-02.html">Structural
+<hr/>
+<p><strong>Previous report:</strong> <a href="https://hendramelanton.github.io/reports/2026-12-02.html">Structural
 Decision Models, Causal Identification, and Historical Network
 Reconstruction — 2 December 2026</a></p>
-</main>
-</body>
-</html>
+</article><nav id="TOC" aria-label="On this page"><h2>On this page</h2><ul><li class="h2"><a href="#research-focus-and-follow-up">1. Research Focus and
+Follow-up</a></li><li class="h2"><a href="#understanding-simulation-based-inference">2. Understanding
+Simulation-Based Inference</a></li><li class="h3"><a href="#what-is-simulation-based-inference">2.1. What Is
+Simulation-Based Inference?</a></li><li class="h3"><a href="#main-approaches-discussed-in-the-literature">2.2. Main
+Approaches Discussed in the Literature</a></li><li class="h3"><a href="#possible-application-to-my-research">2.3. Possible Application
+to My Research</a></li><li class="h3"><a href="#limitations-and-the-identification-problem">2.4. Limitations and
+the Identification Problem</a></li><li class="h3"><a href="#main-takeaway">2.5. Main Takeaway</a></li><li class="h2"><a href="#revisiting-the-identification-scenarios">3. Revisiting the
+Identification Scenarios</a></li><li class="h2"><a href="#current-challenges">4. Current Challenges</a></li><li class="h2"><a href="#next-steps">5. Next Steps</a></li><li class="h2"><a href="#references">6. References</a></li></ul></nav></main></body></html>
