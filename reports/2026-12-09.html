@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Exploring Simulation-Based Inference for Structural Identification</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+  :root{color-scheme:light} body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; color:#263342; background:#fff; margin:0; line-height:1.7} main{max-width:860px; padding:42px 26px 70px; margin:auto} h1{font-size:2rem;line-height:1.25;color:#172b47}h2{font-size:1.5rem;border-bottom:1px solid #e5e7eb;padding-bottom:8px;margin-top:2.1em} h3{font-size:1.18rem;margin-top:1.7em}a{color:#1763a6}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:20px 0}th,td{padding:10px 14px;border:1px solid #d9e0e7;text-align:left;vertical-align:top}th{background:#f3f6f9}blockquote{border-left:3px solid #cad8e8;padding-left:16px}#TOC{background:#f6f8fb;padding:12px 22px;border-radius:8px;margin:22px 0}#TOC ul{padding-left:20px} .subtitle{color:#617084} @media(max-width:600px){main{padding:24px 17px}h1{font-size:1.65rem}}
+  </style>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script src="/usr/share/javascript/mathjax/MathJax.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<main>
+<header id="title-block-header">
+<h1 class="title">Exploring Simulation-Based Inference for Structural
+Identification</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a
+href="#exploring-simulation-based-inference-for-structural-identification"
+id="toc-exploring-simulation-based-inference-for-structural-identification">Exploring
+Simulation-Based Inference for Structural Identification</a>
+<ul>
+<li><a href="#research-focus-and-follow-up"
+id="toc-research-focus-and-follow-up">1. Research Focus and
+Follow-up</a></li>
+<li><a href="#understanding-simulation-based-inference"
+id="toc-understanding-simulation-based-inference">2. Understanding
+Simulation-Based Inference</a>
+<ul>
+<li><a href="#what-is-simulation-based-inference"
+id="toc-what-is-simulation-based-inference">2.1. What Is
+Simulation-Based Inference?</a></li>
+<li><a href="#main-approaches-discussed-in-the-literature"
+id="toc-main-approaches-discussed-in-the-literature">2.2. Main
+Approaches Discussed in the Literature</a></li>
+<li><a href="#possible-application-to-my-research"
+id="toc-possible-application-to-my-research">2.3. Possible Application
+to My Research</a></li>
+<li><a href="#limitations-and-the-identification-problem"
+id="toc-limitations-and-the-identification-problem">2.4. Limitations and
+the Identification Problem</a></li>
+<li><a href="#main-takeaway" id="toc-main-takeaway">2.5. Main
+Takeaway</a></li>
+</ul></li>
+<li><a href="#revisiting-the-identification-scenarios"
+id="toc-revisiting-the-identification-scenarios">3. Revisiting the
+Identification Scenarios</a></li>
+<li><a href="#current-challenges" id="toc-current-challenges">4. Current
+Challenges</a></li>
+<li><a href="#next-steps" id="toc-next-steps">5. Next Steps</a></li>
+<li><a href="#references" id="toc-references">6. References</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1
+id="exploring-simulation-based-inference-for-structural-identification">Exploring
+Simulation-Based Inference for Structural Identification</h1>
+<p><strong>Research Progress — 9 December 2026</strong></p>
+<h2 id="research-focus-and-follow-up">1. Research Focus and
+Follow-up</h2>
+<p>My research continues to examine how existing settlement patterns and
+expectations of future population growth affect transportation network
+decisions.</p>
+<p>The main challenge is to identify the separate effects of these two
+factors. Infrastructure may be built because an area already has a large
+population, because decision-makers expect future population growth, or
+because of both reasons.</p>
+<p>In the previous report, I proposed three simulation scenarios to
+examine the identification problem. I also discussed the possibility of
+comparing different structural models.</p>
+<p>Following the feedback on that report, I am now exploring
+<strong>Simulation-Based Inference (SBI)</strong> to understand whether
+it could help estimate structural model parameters and distinguish
+different decision-making mechanisms.</p>
+<p>This week, I focus on understanding the basic ideas of SBI and how
+they may be relevant to the identification problem in my research.</p>
+<h2 id="understanding-simulation-based-inference">2. Understanding
+Simulation-Based Inference</h2>
+<h3 id="what-is-simulation-based-inference">2.1. What Is
+Simulation-Based Inference?</h3>
+<p>Simulation-Based Inference (SBI) is an approach that uses computer
+simulations to estimate model parameters based on observed data.</p>
+<p>In traditional statistical estimation, researchers usually need to
+calculate the likelihood. This describes how likely the observed data
+are under a particular set of model parameters.</p>
+<p>However, in complex models, calculating the likelihood can be very
+difficult or sometimes impossible, even when the model can generate
+simulated data.</p>
+<p>SBI addresses this problem by using simulation results to make
+statistical estimates about the model.</p>
+<p>Cranmer, Brehmer and Louppe (2020), in <em>The Frontier of
+Simulation-Based Inference</em>, review the main developments in SBI.
+They explain how simulation-based methods can support statistical
+estimation when calculating the likelihood is difficult.</p>
+<h3 id="main-approaches-discussed-in-the-literature">2.2. Main
+Approaches Discussed in the Literature</h3>
+<p>Cranmer et al. (2020) discuss traditional SBI methods and several
+newer developments.</p>
+<p>Three important approaches are:</p>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 76%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Approach</th>
+<th>Main idea</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Traditional SBI</td>
+<td>Comparing simulated data with observed data using selected summary
+statistics</td>
+</tr>
+<tr class="even">
+<td>Machine learning-based methods</td>
+<td>Using machine learning to estimate the likelihood or posterior
+distribution from simulated data</td>
+</tr>
+<tr class="odd">
+<td>Active learning</td>
+<td>Choosing new simulations based on previous results to make the
+process more efficient</td>
+</tr>
+</tbody>
+</table>
+<p>The paper also discusses how simulation and statistical estimation
+can work more closely together through probabilistic programming.</p>
+<p>One important point is that SBI is not just one method. It includes
+several techniques, and the most suitable approach depends on the model,
+available data, and research objectives.</p>
+<h3 id="possible-application-to-my-research">2.3. Possible Application
+to My Research</h3>
+<p>My research examines whether decisions to build transportation
+infrastructure are influenced by existing settlement patterns or
+expectations of future population growth.</p>
+<p>A preliminary construction decision model can be written as:</p>
+<p><span class="math display">\[
+V = a + b_P P + b_E E - b_C C + b_N N
+\]</span></p>
+<p>where:</p>
+<ul>
+<li><span class="math inline">\(P\)</span>: existing settlement
+conditions</li>
+<li><span class="math inline">\(E\)</span>: expected future population
+growth</li>
+<li><span class="math inline">\(C\)</span>: construction costs</li>
+<li><span class="math inline">\(N\)</span>: existing network
+conditions</li>
+<li><span class="math inline">\(b_P\)</span>, <span
+class="math inline">\(b_E\)</span>, <span
+class="math inline">\(b_C\)</span>, <span
+class="math inline">\(b_N\)</span>: parameters showing the influence of
+these factors</li>
+</ul>
+<p>My main interest is to estimate <span
+class="math inline">\(b_P\)</span> and <span
+class="math inline">\(b_E\)</span> separately.</p>
+<p>A possible SBI process could follow four steps:</p>
+<ol type="1">
+<li>Choose different combinations of <span
+class="math inline">\(b_P\)</span> and <span
+class="math inline">\(b_E\)</span>.</li>
+<li>Simulate transportation infrastructure construction decisions using
+each combination.</li>
+<li>Compare the simulated construction patterns with the observed
+historical patterns.</li>
+<li>Identify which parameter combinations are more consistent with the
+observed results.</li>
+</ol>
+<p>This approach may help explain the decision-making mechanisms behind
+infrastructure development when direct estimation is difficult.</p>
+<p>However, this is still a conceptual example. The current equation is
+only a preliminary decision score, not a complete structural model. The
+decision rules, simulation process, and estimation method still need to
+be developed.</p>
+<h3 id="limitations-and-the-identification-problem">2.4. Limitations and
+the Identification Problem</h3>
+<p>One important limitation is that SBI does not automatically solve the
+identification problem.</p>
+<p>For example, two different combinations of <span
+class="math inline">\(b_P\)</span> and <span
+class="math inline">\(b_E\)</span> may produce similar construction
+patterns.</p>
+<p>Even if the simulated results are very close to the observed
+historical data, it may still be difficult to know which parameter
+combination is correct.</p>
+<p>This means that the identification problem needs to be examined
+separately from the choice of estimation method.</p>
+<p>For my research, the main question is whether existing settlement and
+expected future growth produce sufficiently different observable
+patterns so that their effects can be distinguished.</p>
+<h3 id="main-takeaway">2.5. Main Takeaway</h3>
+<p>Cranmer et al. (2020) provide a useful introduction to SBI,
+especially for understanding parameter estimation when likelihood
+calculations are difficult.</p>
+<p>However, the paper does not specifically discuss transportation
+infrastructure decisions or provide a direct solution to my
+identification problem.</p>
+<p>The main takeaway is:</p>
+<p><strong>SBI may help estimate structural model parameters using
+simulated results. However, whether it can distinguish different
+decision-making mechanisms depends on the information available in the
+observed data and the assumptions of the model.</strong></p>
+<p>Before choosing a specific SBI method, I need to examine whether the
+effects of existing settlement and expected future growth can be
+identified separately under the three scenarios proposed in my previous
+report.</p>
+<h2 id="revisiting-the-identification-scenarios">3. Revisiting the
+Identification Scenarios</h2>
+<p>The three simulation scenarios from my previous report remain the
+starting point.</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 32%" />
+<col style="width: 58%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Relationship between P and E</th>
+<th>Main question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Independent variation</td>
+<td>Can the effects of P and E be estimated separately?</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Strong correlation</td>
+<td>How does correlation affect estimation precision?</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Perfect relationship</td>
+<td>Can the two effects be distinguished at all?</td>
+</tr>
+</tbody>
+</table>
+<p>The initial plan is to generate construction decisions using known
+parameter values. Then, I will examine whether an estimation method can
+recover those values.</p>
+<p>In the first scenario, P and E vary independently, so each variable
+provides separate information about its effect.</p>
+<p>In the second scenario, P and E are strongly correlated. Their
+effects may still be identifiable, but the estimates could be less
+precise.</p>
+<p>In the third scenario, E is completely determined by P. Under the
+current additive model, the two coefficients cannot be identified
+separately from this variation alone.</p>
+<p>Another question is whether different structural models can produce
+similar construction patterns.</p>
+<p>For example:</p>
+<ul>
+<li><strong>Model A:</strong> Construction mainly responds to existing
+settlement conditions.</li>
+<li><strong>Model B:</strong> Construction mainly responds to expected
+future population growth.</li>
+<li><strong>Model C:</strong> Both factors influence construction
+decisions.</li>
+</ul>
+<p>These examples represent different possible decision-making
+mechanisms. Comparing their simulated results may help examine whether
+these mechanisms can be distinguished from the construction patterns
+they produce.</p>
+<p>However, similar results do not necessarily mean that two models are
+the same. The conclusion depends on which outcomes are compared and how
+much information is available in the observed data.</p>
+<p>No simulations have been conducted yet. The current priority is to
+develop a clearer simulation process and decide what should be estimated
+or compared.</p>
+<h2 id="current-challenges">4. Current Challenges</h2>
+<p>Three main issues still need to be addressed.</p>
+<p><strong>First, structural model specification.</strong> The
+preliminary equation includes several factors that may influence
+construction decisions. However, the decision-maker’s objective,
+available choices, and decision rules still need to be defined more
+clearly.</p>
+<p><strong>Second, identification.</strong> I need to understand under
+what conditions the effects of existing settlement and expected future
+growth can be identified separately, especially when the two variables
+are strongly related.</p>
+<p><strong>Third, the role of SBI.</strong> I need to examine whether
+SBI could be a useful estimation approach for the proposed structural
+model and what additional assumptions may be needed.</p>
+<p>These issues are closely connected. The usefulness of
+simulation-based methods depends not only on the estimation technique
+but also on how the structural model is defined and what information is
+available to distinguish its parameters.</p>
+<h2 id="next-steps">5. Next Steps</h2>
+<p>The next steps are:</p>
+<ol type="1">
+<li>Continue studying the basic principles of SBI, using Cranmer et
+al. (2020) as an introductory reference.</li>
+<li>Develop a simple simulation example based on the three proposed P–E
+scenarios.</li>
+<li>Examine whether different parameter combinations or decision-making
+mechanisms could produce similar construction results.</li>
+<li>Clarify the construction decision model, including the
+decision-maker’s objective and assumptions.</li>
+</ol>
+<p>At this stage, SBI is still a possible methodological approach. No
+specific SBI method has been selected, and the simulation experiments
+have not yet been carried out.</p>
+<h2 id="references">6. References</h2>
+<p>Cranmer, K., Brehmer, J., &amp; Louppe, G. (2020). The frontier of
+simulation-based inference. <em>Proceedings of the National Academy of
+Sciences, 117</em>(48), 30055–30062. <a
+href="https://doi.org/10.1073/pnas.1912789117">https://doi.org/10.1073/pnas.1912789117</a></p>
+<p>An, Y., Hu, Y., &amp; Xiao, R. (2021). Dynamic decisions under
+subjective expectations: A structural analysis. <em>Journal of
+Econometrics, 222</em>(1), 645–675.</p>
+<p>Cunningham, S. (2021). <em>Causal Inference: The Mixtape</em>. Yale
+University Press.</p>
+<hr />
+<p><strong>Previous report:</strong> <a
+href="https://hendramelanton.github.io/reports/2026-12-02.html">Structural
+Decision Models, Causal Identification, and Historical Network
+Reconstruction — 2 December 2026</a></p>
+</main>
+</body>
+</html>
