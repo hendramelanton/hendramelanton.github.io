@@ -744,25 +744,61 @@ body:has(.research-home) .quarto-color-scheme-toggle {
 
   <div class="home-heading">LATEST UPDATES</div>
 
-  <div id="listing-latest-updates" class="quarto-listing quarto-listing-container-default">
-<div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-listing-file-modified-sort="1796135271745" data-listing-reading-time-sort="30" data-listing-word-count-sort="5916">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./ai-discussion.html" class="no-external-icon">My Spotter is an AI</a>
-</h3>
-</div>
-<div class="metadata">
-<a href="./ai-discussion.html" class="no-external-icon">
-<div class="metadata-value listing-file-modified">
-3 December 2026
-</div>
-</a>
-</div>
-</div>
-</div>
-<div class="listing-no-matching d-none">No matching items</div>
-</div>
+  <!-- Latest reports are read automatically from weekly.html. -->
+  <div id="home-latest-reports" aria-live="polite">
+    <a class="home-update" href="./reports/2026-12-09.html">
+      <div class="update-date">9 DECEMBER 2026</div>
+      <div>Exploring Simulation-Based Inference for Structural Identification</div>
+    </a>
+  </div>
+  <script>
+  (function () {
+    'use strict';
+    const target = document.getElementById('home-latest-reports');
+    if (!target) return;
+    fetch('./weekly.html', { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('Weekly Reports could not be loaded');
+        return response.text();
+      })
+      .then(function (source) {
+        const doc = new DOMParser().parseFromString(source, 'text/html');
+        const reports = Array.from(doc.querySelectorAll('.report-entry')).map(function (entry) {
+          const anchor = entry.querySelector('a[href]');
+          const dateElement = entry.querySelector('.report-date');
+          if (!anchor || !dateElement) return null;
+          const url = new URL(anchor.getAttribute('href'), new URL('./weekly.html', location.href));
+          if (url.origin !== location.origin || !/^\/reports\/\d{4}-\d{2}-\d{2}\.html$/.test(url.pathname)) return null;
+          const match = url.pathname.match(/(\d{4})-(\d{2})-(\d{2})\.html$/);
+          const sortKey = match[1] + match[2] + match[3];
+          const displayDate = dateElement.textContent.trim() + ' ' + match[1];
+          const title = anchor.textContent.trim();
+          return title ? { url: url.href, title: title, date: displayDate, sortKey: sortKey } : null;
+        }).filter(Boolean);
+
+        reports.sort(function (a, b) { return b.sortKey.localeCompare(a.sortKey); });
+        if (!reports.length) return; // Keep the fallback if weekly.html cannot be parsed.
+        const fragment = document.createDocumentFragment();
+        reports.slice(0, 3).forEach(function (report) {
+          const link = document.createElement('a');
+          link.className = 'home-update';
+          link.href = report.url;
+          const date = document.createElement('div');
+          date.className = 'update-date';
+          date.textContent = report.date.toUpperCase();
+          const title = document.createElement('div');
+          title.textContent = report.title;
+          link.append(date, title);
+          fragment.appendChild(link);
+        });
+        target.replaceChildren(fragment);
+      })
+      .catch(function (error) {
+        console.warn('Could not update Latest Updates:', error);
+        // The fallback entry remains visible and the rest of the homepage works.
+      });
+  })();
+  </script>
 
   <div class="home-heading">ABOUT</div>
 
