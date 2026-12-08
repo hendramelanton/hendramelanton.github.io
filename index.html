@@ -779,7 +779,7 @@ body:has(.research-home) .quarto-color-scheme-toggle {
         reports.sort(function (a, b) { return b.sortKey.localeCompare(a.sortKey); });
         if (!reports.length) return; // Keep the fallback if weekly.html cannot be parsed.
         const fragment = document.createDocumentFragment();
-        reports.slice(0, 3).forEach(function (report) {
+        reports.slice(0, 1).forEach(function (report) {
           const link = document.createElement('a');
           link.className = 'home-update';
           link.href = report.url;
