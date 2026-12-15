@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Identifying Expected Growth in Historical Transportation Network Decisions – Research Progress</title><style>
+:root{--bg:#223d48;--text:#e4edf0;--muted:#c6d7dc;--accent:#44c6a5;--line:#5b747e;--nav:#355e6b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0;font-size:16px;line-height:1.72}
+a{color:#81d6cc;text-decoration:none}a:hover{text-decoration:underline}header.site-header{height:75px;background:var(--nav);display:flex;align-items:center;padding:0 28px;gap:32px;position:sticky;top:0;z-index:5}header.site-header .brand{color:#f0f6f7;font-size:17px;font-weight:700;white-space:nowrap}header.site-header .links{display:flex;gap:24px;align-items:center;flex-wrap:wrap}header.site-header .links a{color:#eef3f4;font-size:15px}header.site-header .links a.active{color:#6de5c7}
+main.page{max-width:1010px;margin:56px auto 100px;display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:28px;padding:0 20px}article{min-width:0}article h1{font-size:30px;line-height:1.32;color:#edf4f6;margin:0 0 6px;letter-spacing:-.4px}article .subtitle{font-size:18px;color:#bdced4;margin:0 0 48px}article h2{font-size:23px;line-height:1.35;margin:38px 0 20px;padding:0 0 11px;border-bottom:1px solid var(--line)}article h3{font-size:18px;margin:30px 0 13px;color:#f0f5f5}article p{margin:0 0 18px}article ul,article ol{margin:0 0 22px;padding-left:26px}article li{margin:6px 0}article strong{color:#f0f6f6}article hr{border:0;border-top:1px solid var(--line);margin:35px 0}article table{border-collapse:collapse;margin:20px 0 28px;width:100%;font-size:14px}article th,article td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}article thead{border-bottom:2px solid #8da6ae}article th{color:#ecf5f7}article blockquote{border-left:3px solid var(--accent);padding-left:20px;color:var(--muted)}article .math.display{overflow-x:auto;padding:14px 0}
+#TOC{position:sticky;top:100px;align-self:start;max-height:calc(100vh - 115px);overflow-y:auto;border-left:1px solid var(--line);padding-left:10px}#TOC h2{font-size:13px;color:#edf4f6;margin:0 0 8px;border:0;padding:0}#TOC ul{padding:0;margin:0;list-style:none}#TOC li{margin:0 0 6px;line-height:1.25}#TOC li a{color:#d7e6e9;font-size:13px;display:block}#TOC li.h3{padding-left:10px}#TOC li.h3 a{font-size:12px;color:#bed3d8}#TOC a:hover,#TOC a:focus{color:var(--accent)}
+@media(max-width:750px){header.site-header{height:auto;min-height:64px;padding:12px 16px;gap:12px;flex-wrap:wrap}header.site-header .links{gap:12px}main.page{display:block;margin:34px auto 70px;padding:0 20px}#TOC{display:none}article h1{font-size:27px}article h2{font-size:21px}article table{display:block;overflow-x:auto}}
+</style><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body><header class="site-header"><a class="brand" href="../index.html">Research Progress</a><nav aria-label="Main navigation" class="links"><a href="../index.html">Home</a><a class="active" href="../weekly.html">Weekly Reports</a><a href="../literature.html">Literature Review</a><a href="../learning.html">Learning Notes</a></nav></header>
+<main class="page"><article><h1>Identifying Expected Growth in Historical Transportation Network Decisions</h1>
+<p class="subtitle"><strong>Research Progress — 16 December 2026</strong></p>
+<h2 id="1-research-focus-and-follow-up">1. Research Focus and Follow-up</h2>
+<p>My research looks at why railway and road networks were built in the past. Were they built because many people already lived in an area (<strong>reactive investment</strong>)? Or did governments also build them because they expected the population to grow (<strong>anticipatory investment</strong>)? I want to separate these two effects.</p>
+<p>In my <a href="https://hendramelanton.github.io/reports/2026-12-09.html">report on 9 December</a>, I studied Simulation-Based Inference (SBI), following the suggestion from our discussion. SBI may help estimate a model when its likelihood is difficult to calculate. But it cannot solve every identification problem. If two sets of parameters produce the same results, choosing a different estimation method is not enough.</p>
+<p>This week, I looked more closely at the assumptions behind identification. In particular, I asked how governments might have predicted population growth before making a construction decision. I also examined whether information about future development affects construction only through those expectations, or in other ways too.</p>
+<h2 id="2-examining-the-identification-problem">2. Examining the Identification Problem</h2>
+<h3 id="21-construction-decision-model">2.1. Construction Decision Model</h3>
+<p>I use the same simple construction decision model:</p>
+<div class="math">$$
+V_{it}=a+b_PP_{it}+b_EE_{it}-b_CC_{it}+b_NN_{it}
+$$</div>
+<p>Here is what each symbol means:</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math">\(V_{it}\)</span></td>
+<td>The score for deciding to build link <span class="math">\(i\)</span> at time <span class="math">\(t\)</span>. A higher score means there is more reason to build. This is not a value in money.</td>
+</tr>
+<tr>
+<td><span class="math">\(i\)</span></td>
+<td>The possible railway or road link and the area it would serve.</td>
+</tr>
+<tr>
+<td><span class="math">\(t\)</span></td>
+<td>When the construction decision is made.</td>
+</tr>
+<tr>
+<td><span class="math">\(a\)</span></td>
+<td>A constant in the equation.</td>
+</tr>
+<tr>
+<td><span class="math">\(P_{it}\)</span></td>
+<td>The population or settlement already in the area before the decision.</td>
+</tr>
+<tr>
+<td><span class="math">\(E_{it}\)</span></td>
+<td>How much decision-makers expect the area's population to grow in the future, based on what they know at time <span class="math">\(t\)</span>. This is not growth measured later.</td>
+</tr>
+<tr>
+<td><span class="math">\(C_{it}\)</span></td>
+<td>The expected cost of building the link at the time of the decision.</td>
+</tr>
+<tr>
+<td><span class="math">\(N_{it}\)</span></td>
+<td>The transport network that already exists before the link is built.</td>
+</tr>
+<tr>
+<td><span class="math">\(b_P,b_E,b_C,b_N\)</span></td>
+<td>Coefficients showing how each factor changes the decision score.</td>
+</tr>
+</tbody>
+</table>
+<p>I mainly want to separate <span class="math">\(b_P\)</span>, the effect of existing settlement, from <span class="math">\(b_E\)</span>, the effect of expected growth. For now, this equation is a simple decision score. I have not estimated its parameters or shown that they can be identified.</p>
+<h3 id="22-why-observing-construction-is-not-enough">2.2. Why Observing Construction Is Not Enough</h3>
+<p>Seeing that a railway or road was built does not tell us why it was built. A government might build it because many people already live there. It might also build it because it expects more people to move there. When current population and expected growth are closely related, it is hard to measure their separate effects.</p>
+<p>Another problem is that we cannot directly observe what decision-makers expected at the time. We should not use population growth after construction as if it were their earlier expectation. The new railway or road may itself change population growth. Manski (2004) explains why subjective expectations and actual outcomes need to be treated separately.</p>
+<h3 id="23-a-candidate-mechanism-information-based-expectations">2.3. A Candidate Mechanism: Information-Based Expectations</h3>
+<p>I considered this simple model of how governments might form expectations:</p>
+<div class="math">$$
+E_{it}=\lambda_0+\lambda_1g_{i,t-1}+\lambda_2Z_{it}+u_{it}
+$$</div>
+<p>This is only a possible explanation. It has not been estimated using historical data.</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math">\(E_{it}\)</span></td>
+<td>Population growth that decision-makers expect in the area served by link <span class="math">\(i\)</span>, when deciding at time <span class="math">\(t\)</span>. It is their expectation, not growth measured later.</td>
+</tr>
+<tr>
+<td><span class="math">\(i\)</span></td>
+<td>The possible railway or road link and its area.</td>
+</tr>
+<tr>
+<td><span class="math">\(t\)</span></td>
+<td>When the decision is made.</td>
+</tr>
+<tr>
+<td><span class="math">\(g_{i,t-1}\)</span></td>
+<td>Population growth in that area during an earlier period, known before the decision.</td>
+</tr>
+<tr>
+<td><span class="math">\(Z_{it}\)</span></td>
+<td>Information about future development that decision-makers could use before deciding to build.</td>
+</tr>
+<tr>
+<td><span class="math">\(\lambda_0\)</span></td>
+<td>A constant in the expectation model.</td>
+</tr>
+<tr>
+<td><span class="math">\(\lambda_1\)</span></td>
+<td>How much past growth changes expected growth.</td>
+</tr>
+<tr>
+<td><span class="math">\(\lambda_2\)</span></td>
+<td>How much new development information changes expected growth.</td>
+</tr>
+<tr>
+<td><span class="math">\(u_{it}\)</span></td>
+<td>Other things that affect expectations but are not included in the equation.</td>
+</tr>
+</tbody>
+</table>
+<p>The <span class="math">\(\lambda\)</span> coefficients describe how expectations are formed. The <span class="math">\(b\)</span> coefficients in the first equation describe how those expectations and other factors affect construction. For example, if <span class="math">\(\lambda_2&gt;0\)</span>, more positive development information leads to higher expected population growth in this model.</p>
+<p>Two areas may have similar populations today but different growth expectations. This might help us separate <span class="math">\(P\)</span> and <span class="math">\(E\)</span>. Still, information <span class="math">\(Z\)</span> is not automatically a good measure of expectations, or a valid instrument.</p>
+<h3 id="24-direct-effects-of-information-main-analytical-finding">2.4. Direct Effects of Information: Main Analytical Finding</h3>
+<p>Information about future development can affect construction in more than one way. For example, a plan for a new industrial area may lead the government to expect population growth. But it may also create a need for freight transport, even without population growth.</p>
+<p>To include this second possibility, I add a direct effect of information <span class="math">\(Z\)</span> to the construction equation:</p>
+<div class="math">$$
+V_{it}=a+b_PP_{it}+b_EE_{it}+d_ZZ_{it}-b_CC_{it}+b_NN_{it}
+$$</div>
+<p>For a simple case, assume <span class="math">\(u_{it}=0\)</span>. After putting the expectation equation into the construction equation, the total coefficient of <span class="math">\(Z\)</span> in the decision score becomes:</p>
+<div class="math">$$
+\boxed{\theta_Z=b_E\lambda_2+d_Z}
+$$</div>
+<p>The terms mean:</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math">\(\theta_Z\)</span></td>
+<td>The total effect of information <span class="math">\(Z\)</span> on the construction decision score in this simple case.</td>
+</tr>
+<tr>
+<td><span class="math">\(b_E\)</span></td>
+<td>How much expected growth affects the decision to build.</td>
+</tr>
+<tr>
+<td><span class="math">\(\lambda_2\)</span></td>
+<td>How much information changes expected growth.</td>
+</tr>
+<tr>
+<td><span class="math">\(b_E\lambda_2\)</span></td>
+<td>The part of the effect of <span class="math">\(Z\)</span> that works through expected growth.</td>
+</tr>
+<tr>
+<td><span class="math">\(d_Z\)</span></td>
+<td>The part of the effect of <span class="math">\(Z\)</span> that works directly, for example through freight needs or policy plans.</td>
+</tr>
+</tbody>
+</table>
+<p>The difference is important. <span class="math">\(\lambda_2\)</span> tells us how much information changes expected growth. <span class="math">\(b_E\)</span> tells us how much expected growth matters for construction. So <span class="math">\(b_E\lambda_2\)</span> is the effect of information that goes through population expectations.</p>
+<h3 id="illustrative-example-of-observational-equivalence">Illustrative Example of Observational Equivalence</h3>
+<p>Here is a simple example. Assume <span class="math">\(\lambda_2=0.5\)</span> and <span class="math">\(\theta_Z=0.8\)</span>. The two cases below give the same total effect, but for different reasons.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th style="text-align:right">Expected growth + direct effect</th>
+<th style="text-align:right">Direct effect only</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math">\(\lambda_2\)</span>: effect of <span class="math">\(Z\)</span> on expectations</td>
+<td style="text-align:right">0.5</td>
+<td style="text-align:right">0.5</td>
+</tr>
+<tr>
+<td><span class="math">\(b_E\)</span>: effect of expectations on construction</td>
+<td style="text-align:right">1.0</td>
+<td style="text-align:right">0.0</td>
+</tr>
+<tr>
+<td><span class="math">\(b_E\lambda_2\)</span>: effect <strong>through expectations</strong></td>
+<td style="text-align:right">0.5</td>
+<td style="text-align:right">0.0</td>
+</tr>
+<tr>
+<td><span class="math">\(d_Z\)</span>: <strong>direct</strong> effect on construction</td>
+<td style="text-align:right">0.3</td>
+<td style="text-align:right">0.8</td>
+</tr>
+<tr>
+<td><strong><span class="math">\(\theta_Z\)</span>: total effect on the index</strong></td>
+<td style="text-align:right"><strong>0.8</strong></td>
+<td style="text-align:right"><strong>0.8</strong></td>
+</tr>
+</tbody>
+</table>
+<p>In the first case, information affects construction partly because it changes growth expectations. In the second case, information still changes those expectations, but the expectations do not affect the decision (<span class="math">\(b_E=0\)</span>). Instead, all of the effect comes directly from <span class="math">\(Z\)</span>. Both cases give a total of 0.8.</p>
+<p>These numbers are only examples to explain the problem. They are not simulation results or historical estimates. The main point is that knowing the total effect of <span class="math">\(Z\)</span> does not tell us the value of <span class="math">\(b_E\)</span> when its direct effect <span class="math">\(d_Z\)</span> is unknown.</p>
+<h3 id="25-possible-identification-restrictions">2.5. Possible Identification Restrictions</h3>
+<p>I compared three assumptions about the direct effect <span class="math">\(d_Z\)</span>:</p>
+<table>
+<thead>
+<tr>
+<th>Assumption</th>
+<th>Implication for <span class="math">\(b_E\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strict exclusion:</strong> <span class="math">\(d_Z=0\)</span></td>
+<td>We may identify one value for <span class="math">\(b_E\)</span> if <span class="math">\(\lambda_2\)</span> is known and is not zero.</td>
+</tr>
+<tr>
+<td><strong>Bounded direct effect:</strong> <span class="math">\(d_Z\in[\underline d,\overline d]\)</span></td>
+<td>We may identify a range of possible values for <span class="math">\(b_E\)</span>.</td>
+</tr>
+<tr>
+<td><strong>Unrestricted direct effect</strong></td>
+<td>Information <span class="math">\(Z\)</span> alone cannot tell us the separate effect of <span class="math">\(E\)</span>.</td>
+</tr>
+</tbody>
+</table>
+<p>If <span class="math">\(\lambda_2&gt;0\)</span> is known, the second assumption gives a possible range for <span class="math">\(b_E\)</span>:</p>
+<div class="math">$$
+ b_E\in\left[\frac{\theta_Z-\overline d}{\lambda_2},\frac{\theta_Z-\underline d}{\lambda_2}\right]
+$$</div>
+<p>Assuming <span class="math">\(d_Z=0\)</span> may be too strong for historical railways and roads. A development plan could affect transport needs or government priorities directly. Allowing a limited direct effect seems more reasonable as a starting assumption. However, I still need an economic reason for choosing its limits. I cannot simply choose numbers that give the result I want.</p>
+<p>There is also a technical limit. These results come from a simple decision score. If <span class="math">\(u\)</span> is random and cannot be observed, a standard logit coefficient may not equal <span class="math">\(\theta_Z\)</span>. More assumptions would be needed.</p>
+<h3 id="26-main-takeaway">2.6. Main Takeaway</h3>
+<p><strong>Adding information about future development to the construction model is not enough to identify the effect of expected growth.</strong> I must also consider whether this information changes construction for other reasons.</p>
+<p>This is something I need to understand before selecting an estimation method such as SBI.</p>
+<h2 id="3-revisiting-the-identification-scenarios">3. Revisiting the Identification Scenarios</h2>
+<p>I returned to the three cases from my earlier reports:</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Earlier concern</th>
+<th>Additional understanding this week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Independent variation between <span class="math">\(P\)</span> and <span class="math">\(E\)</span></td>
+<td>Separate effects may be recoverable.</td>
+<td>We still need a reasonable way to define or measure <span class="math">\(E\)</span>. We also need to consider the direct effect of information.</td>
+</tr>
+<tr>
+<td>Strong correlation</td>
+<td>Estimation may become less precise.</td>
+<td>New development information may help separate the factors, but it may also affect construction directly.</td>
+</tr>
+<tr>
+<td>Perfect relationship</td>
+<td><span class="math">\(b_P\)</span> and <span class="math">\(b_E\)</span> cannot be separated in the additive model.</td>
+<td>Changing the estimation method cannot separate the two effects if the model has no independent variation.</td>
+</tr>
+</tbody>
+</table>
+<p>I also looked briefly at whether a dynamic model could help. Observing decisions over more years might give us more information. But it does not automatically separate expectations from other benefits of construction. I will therefore keep construction decisions as my first focus.</p>
+<p>I did not run new simulations or estimate parameters this week. My progress was to find a clearer reason why identification is difficult, and to compare assumptions that might help.</p>
+<h2 id="4-current-challenges">4. Current Challenges</h2>
+<p><strong>First, how expectations are formed.</strong> I still need to explain why a government would use particular information to predict population growth. Past population trends and development plans are possible inputs, but they are not the same as observing what the government believed.</p>
+<p><strong>Second, the direct effect of information.</strong> Development information may also affect freight demand, connections between areas, or government plans. I need a reasonable way to limit these direct effects. Otherwise, the two investment mechanisms may still look the same in the model.</p>
+<p><strong>Third, estimation and identification.</strong> After studying SBI, I understand that a model can fit observed construction decisions well but still fail to identify <span class="math">\(b_P\)</span> and <span class="math">\(b_E\)</span> separately. I need to check the identifying assumptions before deciding how to estimate the model.</p>
+<h2 id="5-next-steps">5. Next Steps</h2>
+<ol>
+<li>Give a clearer meaning to the information available before construction. Separate population expectations from direct transport needs and policy plans.</li>
+<li>Check which limits on the direct effect of information are reasonable, and whether they allow point or partial identification.</li>
+<li>Discuss with Chikara whether allowing a limited direct effect is a reasonable starting point, rather than assuming that the direct effect is zero.</li>
+</ol>
+<p><strong>Question for discussion:</strong> <em>Would it make sense to allow development information to affect construction directly, and then examine how this changes our ability to identify the effect of expected population growth?</em></p>
+<p>I have not chosen an SBI method, and I cannot yet say that the effects of existing settlement and expected growth are identified. My next step is to make the assumptions in the basic construction model clearer.</p>
+<h2 id="6-references">6. References</h2>
+<p>An, Y., Hu, Y., &amp; Xiao, R. (2021). Dynamic decisions under subjective expectations: A structural analysis. <em>Journal of Econometrics, 222</em>(1), 645–675. https://doi.org/10.1016/j.jeconom.2020.04.046</p>
+<p>Conley, T. G., Hansen, C. B., &amp; Rossi, P. E. (2012). Plausibly exogenous. <em>The Review of Economics and Statistics, 94</em>(1), 260–272. https://doi.org/10.1162/REST_a_00139</p>
+<p>Cranmer, K., Brehmer, J., &amp; Louppe, G. (2020). The frontier of simulation-based inference. <em>Proceedings of the National Academy of Sciences, 117</em>(48), 30055–30062. https://doi.org/10.1073/pnas.1912789117</p>
+<p>Manski, C. F. (2004). Measuring expectations. <em>Econometrica, 72</em>(5), 1329–1376. https://doi.org/10.1111/j.1468-0262.2004.00537.x</p>
+<hr/>
+<p><strong>Previous report:</strong> <a href="https://hendramelanton.github.io/reports/2026-12-09.html">Exploring Simulation-Based Inference for Structural Identification — 9 December 2026</a></p>
+</article><nav aria-label="On this page" id="TOC"><h2>On this page</h2><ul><li class="h2"><a href="#1-research-focus-and-follow-up">1. Research Focus and Follow-up</a></li><li class="h2"><a href="#2-examining-the-identification-problem">2. Examining the Identification Problem</a></li><li class="h3"><a href="#21-construction-decision-model">2.1. Construction Decision Model</a></li><li class="h3"><a href="#22-why-observing-construction-is-not-enough">2.2. Why Observing Construction Is Not Enough</a></li><li class="h3"><a href="#23-a-candidate-mechanism-information-based-expectations">2.3. A Candidate Mechanism: Information-Based Expectations</a></li><li class="h3"><a href="#24-direct-effects-of-information-main-analytical-finding">2.4. Direct Effects of Information: Main Analytical Finding</a></li><li class="h3"><a href="#illustrative-example-of-observational-equivalence">Illustrative Example of Observational Equivalence</a></li><li class="h3"><a href="#25-possible-identification-restrictions">2.5. Possible Identification Restrictions</a></li><li class="h3"><a href="#26-main-takeaway">2.6. Main Takeaway</a></li><li class="h2"><a href="#3-revisiting-the-identification-scenarios">3. Revisiting the Identification Scenarios</a></li><li class="h2"><a href="#4-current-challenges">4. Current Challenges</a></li><li class="h2"><a href="#5-next-steps">5. Next Steps</a></li><li class="h2"><a href="#6-references">6. References</a></li></ul></nav></main></body></html>
