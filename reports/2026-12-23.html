@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Structural Identification to Empirical Exploration – Research Progress</title>
+<style>
+:root{--bg:#223d48;--text:#e4edf0;--muted:#c6d7dc;--accent:#44c6a5;--line:#5b747e;--nav:#355e6b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0;font-size:16px;line-height:1.72}
+a{color:#81d6cc;text-decoration:none}a:hover{text-decoration:underline}header.site-header{height:75px;background:var(--nav);display:flex;align-items:center;padding:0 28px;gap:32px;position:sticky;top:0;z-index:5}header.site-header .brand{color:#f0f6f7;font-size:17px;font-weight:700;white-space:nowrap}header.site-header .links{display:flex;gap:24px;align-items:center;flex-wrap:wrap}header.site-header .links a{color:#eef3f4;font-size:15px}header.site-header .links a.active{color:#6de5c7}
+main.page{max-width:1010px;margin:56px auto 100px;display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:28px;padding:0 20px}article{min-width:0}article h1{font-size:30px;line-height:1.32;color:#edf4f6;margin:0 0 6px;letter-spacing:-.4px}article .subtitle{font-size:18px;color:#bdced4;margin:0 0 48px}article h2{font-size:23px;line-height:1.35;margin:38px 0 20px;padding:0 0 11px;border-bottom:1px solid var(--line)}article h3{font-size:18px;margin:30px 0 13px;color:#f0f5f5}article p{margin:0 0 18px}article ul,article ol{margin:0 0 22px;padding-left:26px}article li{margin:6px 0}article strong{color:#f0f6f6}article hr{border:0;border-top:1px solid var(--line);margin:35px 0}article table{border-collapse:collapse;margin:20px 0 28px;width:100%;font-size:14px}article th,article td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}article thead{border-bottom:2px solid #8da6ae}article th{color:#ecf5f7}article blockquote{border-left:3px solid var(--accent);padding-left:20px;color:var(--muted)}article .math.display{overflow-x:auto;padding:14px 0}
+#TOC{position:sticky;top:100px;align-self:start;max-height:calc(100vh - 115px);overflow-y:auto;border-left:1px solid var(--line);padding-left:10px}#TOC h2{font-size:13px;color:#edf4f6;margin:0 0 8px;border:0;padding:0}#TOC ul{padding:0;margin:0;list-style:none}#TOC li{margin:0 0 6px;line-height:1.25}#TOC li a{color:#d7e6e9;font-size:13px;display:block}#TOC li.h3{padding-left:10px}#TOC li.h3 a{font-size:12px;color:#bed3d8}#TOC a:hover,#TOC a:focus{color:var(--accent)}
+@media(max-width:750px){header.site-header{height:auto;min-height:64px;padding:12px 16px;gap:12px;flex-wrap:wrap}header.site-header .links{gap:12px}main.page{display:block;margin:34px auto 70px;padding:0 20px}#TOC{display:none}article h1{font-size:27px}article h2{font-size:21px}article table{display:block;overflow-x:auto}}
+.equation{padding:12px 0;text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:19px;overflow-x:auto;line-height:1.8}.equation var{font-style:italic}caption{caption-side:top;text-align:left;color:var(--muted);font-size:14px;margin-bottom:7px}.number{text-align:right;white-space:nowrap}.source{font-size:13px;color:var(--muted)}.paths{margin:18px 0 24px;padding:16px;border:1px solid var(--line);border-radius:4px}.path-row{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:8px 0}.path-node{flex:1;text-align:center;padding:10px 8px;background:#355e6b;border:1px solid #5b747e;font-size:14px;line-height:1.4}.path-node.expectation{background:#365b50;border-color:#6a9b87}.path-arrow{font-size:22px;color:#81d6cc}.path-direct{border-top:1px dashed #d8b875;margin:14px 10px 0;text-align:center;padding:8px 0;color:#f2cf91;font-size:14px}.path-label{margin:0!important;font-size:14px}.small-note{font-size:14px;color:var(--muted)}.range-chart{margin:18px 0 22px;border:1px solid var(--line);padding:14px}.range-row{display:grid;grid-template-columns:68px minmax(0,1fr) 90px;gap:12px;align-items:center;margin:11px 0;font-size:13px}.range-axis{height:20px;position:relative;background:#294852;border-radius:2px}.range-axis::before{content:"";position:absolute;left:20%;top:0;bottom:0;border-left:1px solid #c6d7dc}.range-bar{position:absolute;top:7px;height:6px;left:var(--start);width:var(--width);background:#81d6cc;min-width:6px;border-radius:2px}.range-ticks{position:relative;height:22px;color:var(--muted);font-size:11px}.range-ticks span{position:absolute;transform:translateX(-50%)}@media(max-width:550px){.paths{padding:10px}.path-node{font-size:12px;padding:8px 4px}.path-row{gap:5px}.path-arrow{font-size:17px}.range-row{grid-template-columns:46px minmax(0,1fr) 66px;gap:6px;font-size:11px}}
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="../index.html">Research Progress</a><nav aria-label="Main navigation" class="links"><a href="../index.html">Home</a><a class="active" href="../weekly.html">Weekly Reports</a><a href="../literature.html">Literature Review</a><a href="../learning.html">Learning Notes</a></nav></header>
+<main class="page">
+<article>
+<h1>From Structural Identification to Empirical Exploration</h1>
+<p class="subtitle"><strong>Research Progress — 23 December 2026</strong></p>
+
+<h2 id="1-research-focus">1. Research Focus and Follow-up</h2>
+<p>My research looks at why transport networks were built in the past. Did construction respond to the population already living in an area (reactive investment), or did it also respond to expected population growth (anticipatory investment)?</p>
+<p>In my <a href="2026-12-16.html">report on 16 December</a>, I looked at how development information affects construction directly and through population expectations. I derived the total effect in a simple model and considered possible restrictions on its direct effect.</p>
+<p>After last week's discussion, I studied reduced-form and structural analysis, point and partial identification, and sensitivity analysis. This week I also looked at population data from Higashihiroshima to see how I could start the empirical analysis.</p>
+<p><strong>Main research question:</strong> How do current population and expected population growth influence historical transport construction decisions?</p>
+<p><strong>Sub-research question:</strong> Under what causal structures and assumptions can these effects be separately identified?</p>
+<p>Understanding these past decisions may help us discuss when to invest in transport infrastructure today. However, knowing why a road was built does not necessarily tell us whether the decision was optimal.</p>
+
+<h2 id="2-structural-analysis">2. Reduced-Form and Structural Analysis</h2>
+<p>I could start by examining how existing population and population projections relate to construction decisions. The next step would be to understand why these relationships exist.</p>
+<table><thead><tr><th>Approach</th><th>Question in my research</th></tr></thead><tbody>
+<tr><td>Reduced-form analysis</td><td>How does development information relate to construction? Under suitable assumptions, what is its total effect?</td></tr>
+<tr><td>Structural analysis</td><td>How does information change expectations, and how do these expectations enter the construction decision?</td></tr>
+</tbody></table>
+<p>A structural model makes the assumed decision mechanisms explicit. Different mechanisms may lead to different conclusions from the same data. Adding more mechanisms, however, can make identification harder.</p>
+<h3 id="21-alternative-structures">2.1. Alternative Causal Structures</h3>
+<p>As in last week's report, <var>Z</var> represents development information, <var>E</var> expected population growth, and <var>V</var> the construction decision score.</p>
+<div class="paths" role="group" aria-label="Two possible causal structures">
+<p class="path-label"><strong>Structure A: information works only through expectations</strong></p>
+<div class="path-row"><div class="path-node">Development<br>information (<var>Z</var>)</div><span class="path-arrow" aria-hidden="true">→</span><div class="path-node expectation">Expected population<br>growth (<var>E</var>)</div><span class="path-arrow" aria-hidden="true">→</span><div class="path-node">Construction<br>score (<var>V</var>)</div></div>
+<p class="path-label" style="margin-top:18px!important"><strong>Structure B: information also affects construction directly</strong></p>
+<div class="path-row"><div class="path-node">Development<br>information (<var>Z</var>)</div><span class="path-arrow" aria-hidden="true">→</span><div class="path-node expectation">Expected population<br>growth (<var>E</var>)</div><span class="path-arrow" aria-hidden="true">→</span><div class="path-node">Construction<br>score (<var>V</var>)</div></div>
+<div class="path-direct">Z → V directly: freight demand or policy priorities</div>
+</div>
+<p>A housing plan may encourage road investment because planners expect more residents. An industrial plan may also increase the need for freight access, even without population growth. These examples describe possible mechanisms, not actual project findings.</p>
+<p>From last week's model, the total coefficient of development information on the decision score is:</p>
+<div class="equation" aria-label="theta Z equals b E times lambda 2 plus d Z"><var>θ</var><sub>Z</sub> = <var>b</var><sub>E</sub><var>λ</var><sub>2</sub> + <var>d</var><sub>Z</sub></div>
+<table><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>θ<sub>Z</sub></td><td>Total coefficient of development information on the decision score.</td></tr>
+<tr><td>b<sub>E</sub></td><td>Effect of expected population growth on the score.</td></tr>
+<tr><td>λ<sub>2</sub></td><td>Effect of development information on expected growth.</td></tr>
+<tr><td>d<sub>Z</sub></td><td>Direct effect of development information through other mechanisms.</td></tr>
+</tbody></table>
+<p>Even if θ<sub>Z</sub> is identified, I cannot recover b<sub>E</sub> from this equation alone when λ<sub>2</sub> and d<sub>Z</sub> are unknown. I need more information or assumptions.</p>
+
+<h2 id="3-identification-strategy">3. Identification Strategy</h2>
+<h3 id="31-two-problems">3.1. Two Related Identification Problems</h3>
+<table><thead><tr><th>Problem</th><th>What I need to examine</th></tr></thead><tbody>
+<tr><td>Separating existing population (<var>P</var>) and expected growth (<var>E</var>)</td><td>Whether the data contain enough independent variation in the two factors, and how expectations can be measured or modelled.</td></tr>
+<tr><td>Separating direct and indirect effects of information (<var>Z</var>)</td><td>Whether the information also changes construction through other mechanisms, and which restrictions on the direct effect are reasonable.</td></tr>
+</tbody></table>
+<p>This week I studied identification methods mainly for the second problem. Section 4 uses population data to explore the first. Both problems need to be addressed.</p>
+<h3 id="32-point-partial">3.2. Point and Partial Identification</h3>
+<p>Point identification means that the data and model assumptions determine a single value for a parameter. In this model, suppose θ<sub>Z</sub> is identified on a fixed decision-score scale, λ<sub>2</sub> is known and nonzero, and d<sub>Z</sub> = 0. Then:</p>
+<div class="equation"><var>b</var><sub>E</sub> = <var>θ</var><sub>Z</sub> / <var>λ</var><sub>2</sub></div>
+<p>Assuming no direct effect is quite strong, especially for an industrial development plan. With partial identification, I can allow a range of direct effects. If λ<sub>2</sub> &gt; 0 is known and L ≤ d<sub>Z</sub> ≤ U, then:</p>
+<div class="equation">(<var>θ</var><sub>Z</sub> − <var>U</var>) / <var>λ</var><sub>2</sub> ≤ <var>b</var><sub>E</sub> ≤ (<var>θ</var><sub>Z</sub> − <var>L</var>) / <var>λ</var><sub>2</sub></div>
+<p>L and U are the lower and upper limits of the direct effect. The larger U is, the lower the minimum possible value of b<sub>E</sub>. Even without a unique value, I may still be able to determine whether b<sub>E</sub> is positive. This range depends on the assumptions about θ<sub>Z</sub> and λ<sub>2</sub>; it is not a confidence interval.</p>
+<p>Reynaert, Xu and Zhao (2026) study discrete choices when the information behind expectations is unobserved. They show how additional information can identify a single preference parameter or a set of possible values. Their work gives me a reason to explore historical population projections. I have not yet applied their methods to my model.</p>
+<h3 id="33-economic-restrictions">3.3. Economically Reasonable Restrictions</h3>
+<p>Last week I considered limits on the direct effect. The question now is how to justify these limits economically.</p>
+<table><thead><tr><th>Possible restriction</th><th>Economic reason and evidence needed</th></tr></thead><tbody>
+<tr><td>Strict exclusion<br>d<sub>Z</sub> = 0</td><td>A population projection may affect decisions through expected demand. I would still need to check whether it also changes funding or policy priorities directly.</td></tr>
+<tr><td>Sign restriction<br>d<sub>Z</sub> ≥ 0</td><td>An industrial plan may increase the need for freight access. But competing projects or budget limits could change the sign, so a positive effect should not be assumed automatically.</td></tr>
+<tr><td>Bounded direct effect<br>L ≤ d<sub>Z</sub> ≤ U</td><td>Planning records and comparable projects may help justify limits. Numerical limits must refer to the same scale as the decision model.</td></tr>
+</tbody></table>
+<p>I plan to group development information by type and date, review the reasons given for road construction, and compare projects with similar population expectations but different direct transport needs. Planning records may explain a direct effect, but they cannot establish numerical bounds on their own.</p>
+<p>Conley et al. (2012) show how to relax an exclusion restriction in instrumental-variable models. This is useful for thinking about weaker restrictions, although I am not applying their estimator directly.</p>
+<h3 id="34-sensitivity">3.4. Sensitivity Analysis</h3>
+<p>I use the same illustrative values as last week (θ<sub>Z</sub> = 0.8 and λ<sub>2</sub> = 0.5) and vary the upper limit U of the direct effect, starting from zero. The numbers are hypothetical, not estimates from Higashihiroshima.</p>
+<div class="range-chart" role="img" aria-label="Illustrative identified ranges for b E as upper limit U increases: at 0, 1.6; at 0.2, 1.2 to 1.6; at 0.4, 0.8 to 1.6; at 0.8, 0 to 1.6; at 1, negative 0.4 to 1.6.">
+<div class="range-row"><strong>Upper limit U</strong><strong>Possible values of b<sub>E</sub></strong><strong>Range</strong></div>
+<div class="range-row"><span>0.0</span><div class="range-axis"><span class="range-bar" style="--start:84%;--width:0%"></span></div><span>[1.6, 1.6]</span></div>
+<div class="range-row"><span>0.2</span><div class="range-axis"><span class="range-bar" style="--start:68%;--width:16%"></span></div><span>[1.2, 1.6]</span></div>
+<div class="range-row"><span>0.4</span><div class="range-axis"><span class="range-bar" style="--start:52%;--width:32%"></span></div><span>[0.8, 1.6]</span></div>
+<div class="range-row"><span>0.8</span><div class="range-axis"><span class="range-bar" style="--start:20%;--width:64%"></span></div><span>[0, 1.6]</span></div>
+<div class="range-row"><span>1.0</span><div class="range-axis"><span class="range-bar" style="--start:4%;--width:80%"></span></div><span>[−0.4, 1.6]</span></div>
+<div class="range-row"><span></span><div class="range-ticks"><span style="left:0%">−0.5</span><span style="left:20%">0</span><span style="left:40%">0.5</span><span style="left:60%">1.0</span><span style="left:80%">1.5</span><span style="left:100%">2.0</span></div><span></span></div>
+</div>
+<p>At U = 0.8, b<sub>E</sub> could be zero. Above 0.8, it could even be negative. Therefore, the conclusion that expected growth has a positive effect depends on how much direct effect the model allows. In an actual estimation, uncertainty about λ<sub>2</sub> and θ<sub>Z</sub> would also matter.</p>
+
+<h2 id="4-empirical-exploration">4. Preliminary Empirical Exploration: Higashihiroshima</h2>
+<p>I used census data, past population projections and the history of the Higashihiroshima–Kure Expressway to check what data could enter the model and when they became available.</p>
+<h3 id="41-road-timing">4.1. Population and Road Development</h3>
+<table><caption>Higashihiroshima–Kure Expressway: selected project milestones</caption><thead><tr><th>Year</th><th>Milestone</th></tr></thead><tbody>
+<tr><td>1990</td><td>Urban planning decision</td></tr>
+<tr><td>1995</td><td>Construction started</td></tr>
+<tr><td>2007</td><td>7.3 km opened</td></tr>
+<tr><td>2010</td><td>4.4 km opened</td></tr>
+<tr><td>2012</td><td>12.3 km opened</td></tr>
+<tr><td>2015</td><td>8.8 km opened (32.8 km in total)</td></tr>
+</tbody></table>
+<p class="source">Source: <a href="https://www.mlit.go.jp/road/ir/ir-hyouka/25sai/2_h25_161.pdf">MLIT project re-evaluation, FY2013</a>; <a href="https://www.cgr.mlit.go.jp/hirokoku/p_release/pdf/2014press/150227toukure_kaitsuushiki.pdf">MLIT opening announcement, 27 February 2015</a>.</p>
+<p>Higashihiroshima's population grew from 131,159 in 1985 to 196,608 in 2020 (using comparable current administrative areas). This does not explain why the road was built. The road serves Kure as well, and the dates of the decision, construction and opening need to be treated separately.</p>
+<h3 id="42-projections">4.2. Using Historical Population Projections</h3>
+<p>I compared the 2020 population forecast published in 2013 with the actual 2020 census. The forecast used the 2010 census as its base.</p>
+<table><caption>Population of Higashihiroshima: projection versus census</caption><thead><tr><th>Measure</th><th>Population (people)</th><th>Growth from 2010</th></tr></thead><tbody>
+<tr><td>2010 census</td><td class="number">190,135</td><td class="number">—</td></tr>
+<tr><td>2020 projection (published in 2013)</td><td class="number">193,972</td><td class="number">2.02%</td></tr>
+<tr><td>2020 actual census</td><td class="number">196,608</td><td class="number">3.40%</td></tr>
+</tbody></table>
+<p class="source">Sources: <a href="https://www.city.higashihiroshima.lg.jp/material/files/group/36/27111580.pdf">Higashihiroshima City population projections, 14 November 2013, p. 2</a>; <a href="https://www.city.higashihiroshima.lg.jp/material/files/group/153/toukei2024rev1.pdf">Statistical Yearbook 2024, p. 10</a>. Growth rates calculated from the 2010 census base.</p>
+<p>The actual population was 2,636 higher than projected. A forecast is one possible proxy for expected growth, but it may differ from what the decision-makers actually expected.</p>
+<p>The 2013 projection cannot explain the expressway's planning decision in 1990. I could use it only for later decisions, if it was relevant to them.</p>
+<h3 id="43-district-data">4.3. Population Variation Across Nine Districts</h3>
+<p>I compared nine districts using the 2015 and 2020 censuses and the 2030 projections in the draft transportation master plan presented in January 2023.</p>
+<p>P is the 2020 population, G is actual growth from 2015 to 2020, and projected growth from 2020 to 2030 serves as a proxy for E.</p>
+<div class="equation">G = (P<sub>2020</sub> / P<sub>2015</sub> − 1) × 100%</div>
+<div class="equation">Proxy E = (Projected P<sub>2030</sub> / P<sub>2020</sub> − 1) × 100%</div>
+<table><caption>District population and growth rates</caption><thead><tr><th>District</th><th>2015 census</th><th>2020 census (P)</th><th>2030 projection</th><th>G</th><th>Proxy E</th></tr></thead><tbody>
+<tr><td>Saijō</td><td class="number">82,071</td><td class="number">88,517</td><td class="number">102,500</td><td class="number">+7.85%</td><td class="number">+15.80%</td></tr>
+<tr><td>Hachihonmatsu</td><td class="number">28,445</td><td class="number">29,243</td><td class="number">29,300</td><td class="number">+2.81%</td><td class="number">+0.19%</td></tr>
+<tr><td>Takaya</td><td class="number">30,547</td><td class="number">30,194</td><td class="number">27,600</td><td class="number">-1.16%</td><td class="number">-8.59%</td></tr>
+<tr><td>Kurose</td><td class="number">23,851</td><td class="number">23,255</td><td class="number">21,300</td><td class="number">-2.50%</td><td class="number">-8.41%</td></tr>
+<tr><td>Shiwa</td><td class="number">6,578</td><td class="number">6,148</td><td class="number">5,100</td><td class="number">-6.54%</td><td class="number">-17.05%</td></tr>
+<tr><td>Fukutomi</td><td class="number">2,374</td><td class="number">2,171</td><td class="number">1,900</td><td class="number">-8.55%</td><td class="number">-12.48%</td></tr>
+<tr><td>Toyosaka</td><td class="number">3,232</td><td class="number">2,811</td><td class="number">2,500</td><td class="number">-13.03%</td><td class="number">-11.06%</td></tr>
+<tr><td>Kōchi</td><td class="number">5,928</td><td class="number">5,496</td><td class="number">4,900</td><td class="number">-7.29%</td><td class="number">-10.84%</td></tr>
+<tr><td>Akitsu</td><td class="number">9,881</td><td class="number">8,773</td><td class="number">7,100</td><td class="number">-11.21%</td><td class="number">-19.07%</td></tr>
+</tbody></table>
+<p class="source">Sources: <a href="https://www.city.higashihiroshima.lg.jp/material/files/group/153/toukei2024rev1.pdf">Statistical Yearbook 2024, p. 10</a>; <a href="https://www.city.higashihiroshima.lg.jp/material/files/group/158/007_R4_4_gian3.pdf">draft revision of the Urban Transportation Master Plan, 30 January 2023, Exhibit 8, p. 4</a>. The projection was reported in hundreds of people. Calculated growth rates are approximate and cover different period lengths.</p>
+<h3 id="44-correlation">4.4. Preliminary Identification Diagnostic</h3>
+<p>I calculated Pearson correlations across the nine districts using the original counts and unrounded growth rates.</p>
+<table><caption>Pearson correlation (nine districts)</caption><thead><tr><th>Variable</th><th>P</th><th>G</th><th>Proxy E</th></tr></thead><tbody>
+<tr><th>P</th><td class="number">1.000</td><td class="number">0.886</td><td class="number"><strong>0.925</strong></td></tr>
+<tr><th>G</th><td class="number">0.886</td><td class="number">1.000</td><td class="number">0.875</td></tr>
+<tr><th>Proxy E</th><td class="number"><strong>0.925</strong></td><td class="number">0.875</td><td class="number">1.000</td></tr>
+</tbody></table>
+<p>P and the proxy for E have a correlation of 0.925. Larger districts tend to have higher projected growth in this sample. If the construction dataset shows a similar pattern, it may be difficult to estimate the two effects precisely. Saijō may have a strong influence on this result.</p>
+<p>This exercise only describes nine districts. It shows a possible problem with variation in the data, but does not prove non-identification or any causal effect. The population data have not yet been matched with construction decisions, so I have not estimated the construction model.</p>
+
+<h2 id="5-empirical-plan">5. From Identification to Empirical Implementation</h2>
+<p>The population data provide a starting point. I still need to prepare the historical construction decision dataset before estimating the model.</p>
+<table><thead><tr><th>Model component</th><th>Possible data or method</th><th>Current status</th></tr></thead><tbody>
+<tr><td>P, G</td><td>Census population and past growth.</td><td>Prepared for the pilot.</td></tr>
+<tr><td>E</td><td>Population projections published before the relevant decision.</td><td>Example proxy available.</td></tr>
+<tr><td>Z</td><td>Dated development plans and announcements.</td><td>To collect and classify.</td></tr>
+<tr><td>Y, C, N</td><td>Construction choices, eligible alternatives, costs and existing network.</td><td>To prepare.</td></tr>
+<tr><td>θ<sub>Z</sub>, λ<sub>2</sub></td><td>Decision model and expectation formation model.</td><td>Identification and estimation still open.</td></tr>
+<tr><td>d<sub>Z</sub></td><td>Evidence on direct transport needs and policy priorities.</td><td>Restrictions still need justification.</td></tr>
+</tbody></table>
+<h3 id="51-initial-estimation">5.1. Initial Model Estimation</h3>
+<p>I could start with a binary choice model: Y = 1 if a construction project was chosen and Y = 0 if an eligible alternative was not chosen. The unit of analysis, time period and set of alternatives need to be defined first. A place without a road is not necessarily an unchosen alternative.</p>
+<p>The baseline logit model relates population to construction:</p>
+<div class="equation">Pr(Y<sub>it</sub> = 1) = Λ(a + b<sub>P</sub>P<sub>it</sub>)</div>
+<p>The second model adds the projection-based proxy for expected growth:</p>
+<div class="equation">Pr(Y<sub>it</sub> = 1) = Λ(a + b<sub>P</sub>P<sub>it</sub> + b<sub>E</sub>Ẽ<sub>it</sub>)</div>
+<p>Λ is the logistic function, which converts the score to a probability. The actual models would also need cost, network and other controls. I would check variation and the stability of the estimates. The coefficient on the projection proxy does not by itself identify the causal effect of true expectations.</p>
+<h3 id="52-research-direction">5.2. Proposed Research Direction</h3>
+<p>Following last week's discussion, a simple empirical model could be the starting point for the first paper. The next stage would examine different causal structures, how expectations are formed, and what economic restrictions can help separate direct and indirect effects.</p>
+<p>This is a proposed plan for discussion. The final estimation method and identification conditions are still open.</p>
+
+<h2 id="6-challenges">6. Current Challenges and Next Steps</h2>
+<p>Two questions remain: how to measure past expectations, and how to justify restrictions on direct effects.</p>
+<ol>
+<li>Explore how to prepare historical construction decision data, including eligible alternatives and decision dates.</li>
+<li>Explore possible methods for initial model estimation.</li>
+<li>Improve the identification strategy, including economically reasonable restrictions, based on the discussion at the meeting.</li>
+</ol>
+<blockquote><strong>Question for discussion:</strong> Would it make sense to start with an empirical construction model using historical population and projection data, and then examine alternative causal structures and identification restrictions as the next step?</blockquote>
+
+<h2 id="7-references">7. References</h2>
+<p>An, Y., Hu, Y., &amp; Xiao, R. (2021). Dynamic decisions under subjective expectations: A structural analysis. <em>Journal of Econometrics, 222</em>(1), 645–675. <a href="https://doi.org/10.1016/j.jeconom.2020.04.046">https://doi.org/10.1016/j.jeconom.2020.04.046</a></p>
+<p>Conley, T. G., Hansen, C. B., &amp; Rossi, P. E. (2012). Plausibly exogenous. <em>The Review of Economics and Statistics, 94</em>(1), 260–272. <a href="https://doi.org/10.1162/REST_a_00139">https://doi.org/10.1162/REST_a_00139</a></p>
+<p>Manski, C. F. (2003). <em>Partial Identification of Probability Distributions.</em> Springer. <a href="https://doi.org/10.1007/b97478">https://doi.org/10.1007/b97478</a></p>
+<p>Manski, C. F. (2004). Measuring expectations. <em>Econometrica, 72</em>(5), 1329–1376. <a href="https://doi.org/10.1111/j.1468-0262.2004.00537.x">https://doi.org/10.1111/j.1468-0262.2004.00537.x</a></p>
+<p>Reynaert, M., Xu, W., &amp; Zhao, H. (2026). <em>Estimating Choice Models with Unobserved Expectations over Attributes.</em> TSE Working Paper No. 1571, revised October 2026. <a href="https://www.tse-fr.eu/sites/default/files/TSE/documents/doc/wp/2024/wp_tse_1571.pdf">Working paper (PDF)</a></p>
+<p>Data sources: Higashihiroshima City and the Ministry of Land, Infrastructure, Transport and Tourism (MLIT). Direct links to the reports and their relevant tables are provided in Section 4.</p>
+<hr>
+<p>Previous report: <a href="2026-12-16.html">Identifying Expected Growth in Historical Transportation Network Decisions — 16 December 2026</a></p>
+</article>
+<nav id="TOC" aria-label="On this page"><h2>On this page</h2><ul></ul></nav>
+</main>
+<script>
+const toc = document.querySelector('#TOC ul');
+document.querySelectorAll('article h2, article h3').forEach(heading => {
+ const li = document.createElement('li');
+ if (heading.tagName === 'H3') li.className = 'h3';
+ const a = document.createElement('a');
+ a.href = '#' + heading.id;
+ a.textContent = heading.textContent;
+ li.appendChild(a); toc.appendChild(li);
+});
+</script>
+</body>
+</html>
